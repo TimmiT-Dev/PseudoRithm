@@ -1,0 +1,35 @@
+# Abhängigkeiten und Build-Ergebnisse
+node_modules/
+dist/
+coverage/
+
+# Temporäre Dateien und Sicherungen
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Editor- und Systemordner
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# Test- und Werkzeug-Ausgaben
+test-results/
+playwright-report/
+tools/manual/shots/
+__pycache__/
+*.pyc
+
+# Lokale Zugangsdaten (gehören nie ins Repository)
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json

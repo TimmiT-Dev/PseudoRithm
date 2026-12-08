@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Lokal starten (Chrome, wie GitHub Pages)", "type": "chrome", "request": "launch",
+      "url": "http://localhost:8080/PseudoRithm/", "preLaunchTask": "start:pages" }
+  ]
+}

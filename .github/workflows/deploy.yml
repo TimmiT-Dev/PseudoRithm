@@ -1,0 +1,63 @@
+# Veröffentlicht PseudoRithm auf GitHub Pages.
+# Läuft NUR bei Änderungen auf dem Hauptzweig (main) oder von Hand (Actions → „Deploy to GitHub Pages“ → Run workflow).
+# Feature-Branches und Pull Requests werden von ci.yml geprüft, aber nie veröffentlicht.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Immer nur eine Veröffentlichung gleichzeitig; eine laufende wird nicht abgebrochen.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Projekt prüfen (Syntax, Pfade, Dateien)
+        run: npm run check
+
+      - name: Unit-Tests
+        run: npm test
+
+      - name: Seite bauen (dist/)
+        run: npm run build
+
+      - name: Pages einrichten
+        uses: actions/configure-pages@v5
+
+      - name: Pages-Artefakt hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4

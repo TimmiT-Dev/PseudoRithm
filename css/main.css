@@ -1,0 +1,22 @@
+/* Grundstile: Reset, Schrift, Knöpfe, Kopfzeile, Seitenleiste */
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--p2);border:1px solid var(--bd);border-radius:6px;padding:5px 11px;cursor:pointer;transition:.15s}
+button:hover,select:hover{border-color:var(--ac)}
+button.run{background:var(--rb1);border-color:var(--rb2);color:#fff;font-weight:600}button.run:hover{background:var(--rb3)}
+header{display:flex;gap:8px;align-items:center;padding:7px 12px;background:var(--p);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.logo{font-weight:700;font-size:17px;margin-right:10px;letter-spacing:.2px}.logo b{color:var(--ac)}.logo i{font-style:normal;color:var(--mu);font-weight:400;font-size:12px;margin-left:6px}
+.sp{flex:1}
+main{flex:1;display:flex;min-height:0;position:relative}
+aside{width:var(--sw,330px);background:var(--p);border-right:1px solid var(--bd);display:flex;flex-direction:column;transition:margin .25s;flex:none;z-index:5}
+aside.hide{margin-left:calc(-1*var(--sw,330px))}
+aside .top{padding:10px;border-bottom:1px solid var(--bd)}aside h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mu)}
+#q{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 9px}
+#cards{overflow:auto;padding:10px;flex:1}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;margin-bottom:10px}
+.card h4{margin:0 0 3px;color:var(--ac)}.card p{margin:0 0 7px;color:var(--mu);font-size:13px}
+pre{margin:0;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.card pre{background:var(--cb);padding:7px 9px;border-radius:6px;margin-bottom:7px;overflow:auto}
+.card button{font-size:12px;padding:3px 9px}
+details{padding:0 10px 10px}summary{cursor:pointer;color:var(--mu);padding:8px 0}details pre{font-size:11px;color:var(--mu);overflow:auto}

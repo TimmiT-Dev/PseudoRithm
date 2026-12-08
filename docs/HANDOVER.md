@@ -1,0 +1,24 @@
+# Übergabe an Claude Code (Stand: 7. Dezember 2026, Version 24)
+
+## Stand
+- Projekt vollständig modularisiert (klassische Skripte, kein Bundler), GitHub-Pages-fähig, getestet (`npm run verify` und `npm run test:e2e`, mit `PW_FULL=1` auch alle Karten-PDFs).
+- Die App ist funktional identisch mit der früheren Einzeldatei (Version 23). Version 24 ist nur die technische Umstellung.
+- Das GitHub-Repository existiert noch nicht: Anleitung in `docs/DEPLOYMENT.md`.
+
+## Erste Schritte in Claude Code
+1. Repository klonen/öffnen, `npm install`, `npm run start:pages`.
+2. `CLAUDE.md` lesen (Regeln, Zuständigkeiten, Befehle). Bei jeder Änderung `npm run verify`.
+3. Bei Oberflächen-/Animationsänderungen zusätzlich `npm run test:e2e` und hell/dunkel im Browser ansehen.
+
+## Arbeitsweise, die der Nutzer gewohnt ist
+- Antworten und UI-Texte auf Deutsch.
+- Jede inhaltliche Änderungsrunde: Versionsverlauf ergänzen (`index.html` → `#vhist`, `docs/CHANGELOG.md`, `package.json`), Anleitung neu erzeugen (`tools/manual`, `VERSION` anheben).
+- Lernkarten-Animationen: Pfeile bleiben bei Wiedergabe so lange stehen wie „langsam“ (`delay()` in `js/learning/core.js`); Karten können `spd:'slow'` als Standardtempo setzen.
+- Algorithmen und Zählwerte nie ändern, wenn nur die Darstellung gemeint ist.
+
+## Offene Punkte / Ideen
+- Lizenz wählen (`LICENSE`, `package.json`), Urheberrechte der Vorlesungsinhalte prüfen.
+- Ungenutzt: `saveTxt` (js/ui/file-io.js), `fixLog` (js/export/java-parser.js).
+- JSDoc für innere Funktionen der großen Module (learning, tests, exams) ist nur teilweise vorhanden.
+- Optional: `tools/manual` in Node umschreiben, `d…0`-Rückfallfunktionen der Editor-Animation prüfen.
+- Alte Dateien außerhalb des Repos (`PseudoRithm.html` V23, `*_build/`) sind überholt.

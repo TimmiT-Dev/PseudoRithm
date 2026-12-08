@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+# Generierte Handbuch-Daten nicht in Diffs und Sprachstatistik zählen
+data/manual-images.js linguist-generated=true -diff
+data/manual-src.js linguist-generated=true

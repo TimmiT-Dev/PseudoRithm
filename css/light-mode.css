@@ -1,0 +1,3 @@
+/* Farbvariablen: heller Modus (data-theme="light") */
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f5f9;--p:#ffffff;--p2:#eceef4;--bd:#cbd0dc;--tx:#1f2430;--mu:#586075;--ac:#1a64c8;--kw:#9b3fa0;--fn:#8a6a00;--nu:#2c7a30;--st:#b04a1c;--cm:#4a7a36;--bi:#0b7a70;--er:#d12d2c;--ok:#1a8647;--wa:#a96b00;
+--cb:#eef0f6;--sel:#d6e4fb;--p3:#eef0f5;--cc:#39415a;--g1:#d3f0de;--y1:#f6e7b8;--r1:#f8d4d3;--bar:#6d93cf;--ib:#dbe9ff;--ibt:#1a4f9c;--th:#e6e9f2;--lead:#1f2430;--op:#3b5e92;--selt:#3d6fd155;--errbg:rgba(209,45,44,.12);--rb1:#1f8a4c;--rb2:#1a7440;--rb3:#25a05c;--hlc:#f1c24b;--hlw:#e8605f;--hlf:#5fc58a;--ov:#1b24407a;--sh:#1b244033;--nb:#e3ebfa;--nl:#8a96b5}

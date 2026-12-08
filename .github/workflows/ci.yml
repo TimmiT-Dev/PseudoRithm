@@ -1,0 +1,31 @@
+# Prüft jeden Pull Request und jeden Push auf anderen Zweigen als main. Veröffentlicht nichts.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Projekt prüfen
+        run: npm run check
+      - name: Unit-Tests
+        run: npm test
+      - name: Seite bauen
+        run: npm run build
+      - name: Browser-Test (Chromium, wie unter GitHub Pages)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e

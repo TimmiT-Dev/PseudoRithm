@@ -1,0 +1,22 @@
+{
+  "name": "pseudorithm",
+  "version": "25.0.0",
+  "private": true,
+  "description": "PseudoRithm – Pseudocode-Lern-IDE für Algorithmen und Datenstrukturen (statische Web-App, läuft ohne Server-Backend)",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "start:pages": "node scripts/serve.mjs --base /PseudoRithm/",
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "build": "node scripts/build.mjs",
+    "build:single": "node scripts/build-single.mjs",
+    "verify": "npm run check && npm test && npm run build"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "playwright": "^1.49.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "editor.tabSize": 2,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "search.exclude": { "data/manual-images.js": true, "node_modules": true, "dist": true },
+  "files.watcherExclude": { "data/manual-images.js": true },
+  "javascript.validate.enable": true
+}
