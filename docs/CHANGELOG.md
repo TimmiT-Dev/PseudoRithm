@@ -2,6 +2,10 @@
 
 Dieselben Einträge zeigt PseudoRithm im Info-Fenster unter „🕘 Versionsverlauf“ (Quelle: `index.html`, Abschnitt `vhist`). Neueste Version zuerst.
 
+## Version 26 · Dezember 2026
+
+Quick Sort neu erklärt: Die Schritte (Abbruchbedingung, Pivotwahl, Aufteilen, Pivot platzieren, Rekursion), „Warum funktioniert das?“ und „Was passiert mit den Elementen?“ sind ausführlicher, mit der Faustregel „die erste große Zahl tauscht mit der nächsten kleinen“ und der Farbkodierung (lila = linker Bereich, orange = rechter Bereich, grün = endgültig platzierter Pivot). Neues Beispiel ⟨16, 38, 25, 5, 14, 37, 23⟩ als Tabelle mit Schritt, Feld danach und Erläuterung, platzierten Pivots in Fettschrift und Ergebnis (4 PARTITION-Aufrufe, 9 QUICKSORT-Aufrufe). Die Legende der Animation zeigt zusätzlich „endgültig platziert“ (grün). Algorithmus und Animation sind unverändert.
+
 ## Version 25 · Dezember 2026
 
 Texte im Test-Modus, im Klausur-Generator und in der Bedienungsanleitung überarbeitet und vereinheitlicht. Alle Funktionen, Aufgaben und Auswertungen sind unverändert.
