@@ -4,7 +4,7 @@
 
 Man schreibt Algorithmen im Vorlesungs-Pseudocode, führt sie aus, sieht sie als Animation ablaufen und lernt sie mit interaktiven Lernkarten. Alles läuft **im Browser**, ohne Server und ohne Installation.
 
-**Online ausprobieren:** `https://<dein-github-name>.github.io/PseudoRithm/` (nach der Einrichtung, siehe [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md))
+**Online ausprobieren:** `https://timmit-dev.github.io/PseudoRithm/` (nach der Einrichtung, siehe [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md))
 
 ## Was kann PseudoRithm?
 
