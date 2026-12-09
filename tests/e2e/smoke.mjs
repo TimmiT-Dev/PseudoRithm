@@ -100,7 +100,7 @@ await step('Animation im Editor: Schritte, Vor/Zurück, Ende', async () => {
 
 await step('Info-Fenster öffnet, Versionsverlauf vorhanden', async () => {
   await page.click('#bInfo'); await page.waitForTimeout(300);
-  assert((await page.innerText('#vhist')).includes("Version 27"));
+  assert((await page.innerText('#vhist')).includes("Version 28"));
 });
 
 await step('Bedienungsanleitung als PDF (Daten werden erst beim Klick nachgeladen)', async () => {
@@ -143,6 +143,31 @@ await step('Lernkarte öffnen: Schrittsteuerung, Kompakt/Detail, Geschwindigkeit
 await step('Lernkarten-PDF: Karte „Bubble Sort“ wird erzeugt (Hell)', async () => {
   const o = await page.evaluate(async () => { ALK.showCards(['bubble']); const c = ALK.cards()[0]; const r = await ALK.exportPdf([{ d: c.d, R: c.R, texts: c.texts, errs: c.errs }]); return { pages: r.pages, images: r.images, steps: c.R.K.length + 1 }; });
   assert(o.pages >= 1 && o.pages <= 2 && o.images === o.steps, JSON.stringify(o));
+});
+
+await step('Typische Aufgaben: Abschnitt aufklappen, Antwort prüfen, Lösung zeigen, PDF mit Lösungen', async () => {
+  await page.evaluate(() => ALK.open('insertion')); await page.waitForTimeout(500);
+  const r = await page.evaluate(() => {
+    const sec = document.querySelector('.lk-tk'); if (!sec) return { err: 'Abschnitt fehlt' };
+    sec.open = true; const box = [...sec.querySelectorAll('.lk-tki')].find((b) => b.querySelector('.lk-tkfill input'));
+    box.open = true; const p = box.querySelector('.lk-tkfill').closest('.lk-tkp'); const inp = p.querySelector('.lk-tkfill input');
+    inp.value = '999999'; inp.dispatchEvent(new Event('input', { bubbles: true })); p.querySelector('[data-act=check]').click();
+    const wrong = p.querySelector('.lk-tkres').textContent; p.querySelector('[data-act=sol]').click();
+    return { n: sec.querySelectorAll('.lk-tki').length, wrong, sol: !p.querySelector('.lk-tksol').hidden };
+  });
+  assert(!r.err && r.n >= 5 && /richtig/.test(r.wrong) && r.sol, JSON.stringify(r));
+  const o = await page.evaluate(() => { const x = ALK.tasksPdf('insertion', 'Insertion Sort'); return { pages: x.pages, size: x.blob.size }; });
+  assert(o.pages >= 3 && o.size > 20000, JSON.stringify(o)); return `${r.n} Aufgaben, PDF ${o.pages} Seiten`;
+});
+
+await step('Weitere Themen: Kategorie in der Übersicht, Themenkarte mit Aufgaben, Themen-PDF', async () => {
+  await page.evaluate(() => ALK.open()); await page.waitForTimeout(300);
+  const n = await page.locator('.lk-tpcat [data-topic]').count(); assert(n === 12, n + ' Themen');
+  await page.locator('.lk-tpcat [data-topic="t-growth"]').click(); await page.waitForTimeout(300);
+  const t = await page.evaluate(() => ({ secs: document.querySelectorAll('.lk-topic .lk-sec').length, tasks: document.querySelectorAll('.lk-topic .lk-tki').length }));
+  assert(t.secs >= 4 && t.tasks >= 10, JSON.stringify(t));
+  const pages = await page.evaluate(() => ALK.topics.list.map((x) => ALK.topicPdf(x.id).pages));
+  assert(pages.every((p) => p >= 2), pages.join(',')); return `${n} Themen, PDFs ${pages.join('/')} Seiten`;
 });
 
 if (process.env.PW_FULL) for (const theme of ['light', 'dark']) {

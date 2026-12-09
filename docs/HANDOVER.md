@@ -17,6 +17,8 @@
 - Algorithmen und Zählwerte nie ändern, wenn nur die Darstellung gemeint ist.
 
 ## Offene Punkte / Ideen
+- Version 28: Die Bedienungsanleitung (`tools/manual`) beschreibt „Typische Aufgaben“ und „Weitere Themen“ noch nicht; sie braucht Python + Playwright zum Neuerzeugen.
+- Testat-Aufgaben mit unlesbaren Bildern (Testat 5 Frage 5, Testat 6 Frage 12) sind nicht übernommen; einige Testat-Zahlen sind ergänzt und in der Aufgabe gekennzeichnet.
 - Lizenz wählen (`LICENSE`, `package.json`), Urheberrechte der Vorlesungsinhalte prüfen.
 - Ungenutzt: `saveTxt` (js/ui/file-io.js), `fixLog` (js/export/java-parser.js).
 - JSDoc für innere Funktionen der großen Module (learning, tests, exams) ist nur teilweise vorhanden.

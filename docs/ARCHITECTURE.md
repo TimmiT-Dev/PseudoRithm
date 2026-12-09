@@ -13,7 +13,7 @@ Die Skripte sind klassische `<script src>`-Dateien und teilen sich einen globale
 5. **Start** – `js/main.js` (Seitenleiste befüllen, Startbeispiel laden)
 6. **Test-Modus** – `js/tests/*` (`window.TM`)
 7. **PDF-Motor** – `js/export/pdf-engine.js` (`window.PDF_ENGINE`)
-8. **Lernkarten** – `js/learning/core.js` (`window.ALK`) → `cards/*` → `metadata` → `pdf-export` → `programming/*` → `boot`
+8. **Lernkarten** – `js/learning/core.js` (`window.ALK`) → `cards/*` → `metadata` → `pdf-export` → `tasks/*` (Typische Aufgaben) → `topics/*` (Weitere Themen) → `programming/*` → `boot`
 9. **Klausur-Generator** – `js/exams/question-pool-a…e` (`window.KG`) → `exam-core` (`window.KC`) → `exam-ui`
 
 Faustregel: *Ein Modul darf beim Laden nur Module benutzen, die weiter oben stehen.* Aufrufe zur Laufzeit (Klick-Handler usw.) dürfen alles benutzen, was bis dahin geladen ist. `npm run check` prüft Syntax, Pfade, vergessene Dateien und doppelte globale Namen.
@@ -40,6 +40,14 @@ Pseudocode (Textfeld)
 - Eine Karte besteht aus *Schritten*; jeder Schritt hat **Ansichten** (`v: [{t:'arr'|'swap'|'tree'|'heap'|…}]`). Das Register `RV` kennt die Zeichenfunktionen je Ansichtstyp. `ALK.renderViews(views)` rendert sie auch außerhalb der Karte (Editor-Animation, PDF).
 - `ALK.compact(R)` fasst Einzeloperationen zu „Kompakt“-Schritten zusammen (Umschalter Kompakt/Detail).
 - **PDF**: `js/learning/pdf-export.js` sammelt Daten (Texte, Schritt-Bilder) und übergibt sie dem PDF-Motor `PDF_ENGINE.build(blocks)`. Der Motor kennt keine Karten.
+
+## Typische Aufgaben und Weitere Themen (`js/learning/tasks/`, `js/learning/topics/`)
+
+- **Aufgaben** werden einmal mit `ALK.addTasks([...])` registriert (`pool-*.js`) und über `for:[Karten-IDs]` beliebig vielen Karten zugeordnet. Format und Teilarten (`mc`, `multi`, `tf`, `match`, `fill`, `grid`, `text`) sind am Kopf von `tasks/engine.js` beschrieben.
+- `ALK.tasksSection(id, opts)` liefert den aufklappbaren Abschnitt (in `Card.mount` als Abschnitt 7), `ALK.bindTasks(root)` hängt Prüfen/Lösung/Zurücksetzen/PDF per Ereignisdelegation an. Eingaben liegen in `localStorage` (`pr-tasks-v1`). `ALK.taskSame` ist die tolerante Antwortprüfung.
+- **PDF**: `tasks/pdf.js` liefert nur Blöcke (Aufgabenblatt, dann Lösungen mit Erklärungen) an `PDF_ENGINE.build`.
+- **Weitere Themen**: eigenes Register `ALK.topics` (nicht `ALK.defs`, dort bleiben genau die 50 Algorithmen). `topics/core.js` zeigt die Kategorie ganz unten in der Übersicht und öffnet Themenkarten (`ALK.showTopic`, `ALK.topicPdf`); die Inhalte stehen in `topics/cards-a.js` und `cards-b.js`.
+- `tests/unit/tasks.test.mjs` prüft alle Aufgaben (Zuordnung, Optionen, Musterlösung besteht die eigene Prüfung).
 
 ## Test-Modus und Klausur-Generator
 
