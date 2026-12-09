@@ -3,7 +3,7 @@
    (1) Speicherkomplexität (Θ/O wie in der Vorlesung), zusätzlicher Speicherbedarf, In-Place-Eigenschaft,
    (2) die Kompaktregel der Schrittdarstellung (cmp): 'grp' = ein Schritt je Schleifendurchlauf/Block (Gruppen aus der Aufzeichnung),
        'none' = jeder aufgezeichnete Schritt ist bereits ein Durchlauf bzw. eine sinnvolle Einzelaktion.
-   Quelle der Werte: Vorlesungsfolien A205 (01A/01B, 02A, 03A, 04A, 05A, 06A, 07A, 07B, 08A, 08B). */
+   Quelle der Werte: Vorlesungsfolien A205 (01A/01B, 02A, 03A, 04A, 05A, 06A, 07A, 07B, 08A, 08B, 09A, 09B). */
 (function(){'use strict';
 const DEF='<i>In place</i> (Vorlesung): Ein Verfahren arbeitet in place, wenn nur eine <b>konstante</b> Anzahl von Elementen außerhalb des Eingabefeldes gespeichert wird.';
 ALK.IP_DEF=DEF;
@@ -65,6 +65,13 @@ M('bfs','grp','Θ(V)','Θ(V + E)',false,'Warteschlange, Farben, Entfernungen d u
 M('floyd','grp','Θ(n²)','Θ(n²)',false,'Die Matrizen D und P haben je n × n Einträge: Θ(n²) (Vorlesung 08B: „Θ(n³) Zeit, Θ(n²) Speicher“).','Nicht in place: Die Matrizen D und P sind zusätzliche Felder der Größe n².');
 M('printpath','none','Θ(n)','Θ(n²)',false,'Der Aufrufstapel ist so tief, wie der Weg lang ist: höchstens n. Die Vorgänger-Matrix P (Θ(n²)) ist schon da.','Der Rekursionsstapel wächst mit der Weglänge, also mit n.');
 M('closure','grp','Θ(n²)','Θ(n²)',false,'Die Matrix T hat n × n Einträge: Θ(n²) (Vorlesung 08B).','Nicht in place: Die Matrix T ist ein zusätzliches Feld der Größe n².');
+M('dijkstra','grp','Θ(V)','Θ(V + E)',false,'Für jeden Knoten werden d, π und „festgelegt?“ gespeichert, dazu die Prioritätswarteschlange mit höchstens V Einträgen: Θ(V) (Vorlesung 09A). Der Graph selbst braucht Θ(V + E) als Adjazenzliste (im Editor-Beispiel als Matrix Θ(V²)).','Nicht in place: Die Felder d, π und die Warteschlange sind zusätzliche Strukturen der Größe V.');
+M('prim','grp','Θ(V)','Θ(V + E)',false,'Für jeden Knoten werden key, π und „im Baum?“ gespeichert, dazu die Prioritätswarteschlange: Θ(V) (Vorlesung 09B). Der Graph selbst braucht Θ(V + E).','Nicht in place: key, π und die Warteschlange sind zusätzliche Strukturen der Größe V.');
+M('kruskal','none','Θ(V + E)','Θ(V + E)',false,'Die sortierte Kantenliste hat E Einträge, das Union-Find-Feld komp V Einträge und der Baum A höchstens V − 1 Kanten: Θ(V + E) (Vorlesung 09B).','Nicht in place: Kantenliste, Komponenten-Feld und Ergebnis A sind zusätzliche Strukturen.');
+/* --- Greedy (Folien 09A) --- */
+M('activity','none','Θ(n)','Θ(n)',false,'Neben den Feldern s und f wird die Auswahl A gespeichert – im schlechtesten Fall alle n Nummern: Θ(n). Sonst nur k und m.','Die Auswahl A ist ein zusätzliches Feld, das mit n wachsen kann (die Eingabe selbst wird nicht verändert).');
+M('fracknap','none','Θ(1)','Θ(n)',true,'Beim Einpacken braucht man nur wert, rest und i: Θ(1). Die Felder g und v sind die Eingabe. (Das vorherige Sortieren kann – je nach Verfahren – zusätzlichen Speicher brauchen.)','Nur wenige Einzelvariablen; g und v werden nur gelesen.');
+M('huffman','grp','Θ(n)','Θ(n)',false,'Der Codebaum hat n Blätter und n − 1 innere Knoten, die Warteschlange höchstens n Einträge: Θ(n) (Vorlesung 09A).','Es entstehen n − 1 neue Knoten und eine Warteschlange – zusätzliche Strukturen der Größe n.');
 
 ALK.META=META;
 /* Anwenden: space-Angaben der Karten werden zentral überschrieben, damit alle Ansichten (Karte, Vergleich, PDF) dieselben Werte nutzen */

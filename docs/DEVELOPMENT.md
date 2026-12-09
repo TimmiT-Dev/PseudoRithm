@@ -16,7 +16,7 @@ npm run verify            # check + test + build
 npm run test:e2e          # bei Änderungen an Oberfläche, Animation, PDF
 ```
 
-`test:e2e` braucht einmalig `npx playwright install chromium` (oder `PW_CHROMIUM=/pfad/zu/chrome`). Mit `PW_FULL=1` werden zusätzlich alle 44 Lernkarten als PDF (hell und dunkel) erzeugt – dauert einige Minuten.
+`test:e2e` braucht einmalig `npx playwright install chromium` (oder `PW_CHROMIUM=/pfad/zu/chrome`). Mit `PW_FULL=1` werden zusätzlich alle 50 Lernkarten als PDF (hell und dunkel) erzeugt – dauert einige Minuten.
 
 ## Rezepte
 
