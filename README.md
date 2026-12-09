@@ -14,7 +14,8 @@ Man schreibt Algorithmen im Vorlesungs-Pseudocode, führt sie aus, sieht sie als
 | **Code-Ansichten** | Lesbares JavaScript und bearbeitbares Java, live mit dem Pseudocode synchronisiert |
 | **Komplexität** | Statische Laufzeit- und Speicherabschätzung mit Begründung |
 | **Animation** | Felder, Stack, Queue, Bäume, Hash-Ketten, Tabellen, Aufrufstapel – im Editor und in den Lernkarten |
-| **Lernkarten** | 50 Algorithmus-Karten (Sortieren, Suchen, Heap, AVL, Graphen, Dynamische Programmierung, Greedy …) plus „Programmieren lernen“; Vergleich bis zu 3 Karten; Export als PDF (hell/dunkel) |
+| **Lernkarten** | 50 Algorithmus-Karten (Sortieren, Suchen, Heap, AVL, Graphen, Dynamische Programmierung, Greedy …) plus „Programmieren lernen“; Vergleich bis zu 3 Karten; Export als PDF (hell/dunkel); je Karte „Typische Aufgaben“ aus Übungszetteln und Testaten zum Bearbeiten (mit Lösungen, Erklärungen und PDF) |
+| **Weitere Themen** | 12 einfache Theorie-Karten (O-Notation, Kosten, Messen, Rekursion, Invarianten, Strategien, Listen, Bäume, Graphen …) mit Beispielen und Aufgaben |
 | **Test-Modus** | Prüfungsmodus mit über 70 Aufgabentypen, Auswertung und PDF |
 | **Klausur-Generator** | Probeklausur (100 Punkte) mit Musterlösung als zwei PDF-Dateien |
 | **Bedienungsanleitung** | PDF mit Screenshots, wird im Browser erzeugt |
@@ -67,7 +68,7 @@ js/
   export/             JS/Java-Erzeuger, Java-Parser, Pseudocode-Schreiber, PDF-Motor, PDF-Anleitung
   ui/                 Editor, Ausführen, Code-Ansichten, Beispiele-Menü, Info-Fenster, Dateien, Theme, Splitter
   visualizations/     Animation im Editor
-  learning/           Lernkarten-Framework (core), Karteninhalte (cards/), „Programmieren lernen“, PDF-Export
+  learning/           Lernkarten-Framework (core), Karteninhalte (cards/), Typische Aufgaben (tasks/), Weitere Themen (topics/), „Programmieren lernen“, PDF-Export
   tests/              Test-Modus (Prüfungsmodus)
   exams/              Klausur-Generator (Aufgabenpools, Zusammenstellung, Oberfläche)
   main.js             Einstiegspunkt (startet die Oberfläche)
@@ -87,6 +88,7 @@ Kurzfassung (Details in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)):
 
 - **Neues Beispielprogramm:** Eintrag in `data/examples.js` (Kategorie in `CATS`).
 - **Neue Lernkarte:** `ALK.add({...})` in der passenden Datei unter `js/learning/cards/`; Metadaten (Speicher) in `js/learning/metadata.js`.
+- **Neue Übungsaufgabe:** Eintrag in einem Pool unter `js/learning/tasks/` mit `for:['karten-id']` (Format: Kopf von `tasks/engine.js`).
 - **Neue Klausuraufgabe:** `def({...}, generator)` in einem Pool unter `js/exams/`.
 - **Neue Datei:** als `<script src>` in `index.html` an der richtigen Stelle eintragen – `npm run check` meldet vergessene Einträge.
 

@@ -347,7 +347,9 @@ class Card{
  <section class="lk-sec" ${sid(3)}><h3><span class="lk-no">3</span>Zeit- und Speicherkomplexität</h3>${complexityHtml(d)}</section>
  <section class="lk-sec" ${sid(4)}><h3><span class="lk-no">4</span>Vor- und Nachteile</h3><div class="lk-pn"><div class="pro"><h4>👍 Vorteile</h4>${li(d.pro||[])}</div><div class="con"><h4>👎 Nachteile</h4>${li(d.con||[])}</div></div></section>
  <section class="lk-sec" ${sid(5)}><h3><span class="lk-no">5</span>Schleifeninvariante</h3>${invHtml(d,this)}</section>
- <section class="lk-sec" ${sid(6)}><h3><span class="lk-no">6</span>Pseudocode & Variablen</h3>${codeHtml(d,this)}</section>`;
+ <section class="lk-sec" ${sid(6)}><h3><span class="lk-no">6</span>Pseudocode & Variablen</h3>${codeHtml(d,this)}</section>
+ ${ALK.tasksSection?ALK.tasksSection(d.id,{no:7,attrs:sid(7),title:d.title}):''}`;
+  if(ALK.bindTasks)ALK.bindTasks(host);
   this.buildAnim();
   const lb=this.r('load');if(lb)lb.onclick=()=>{if(typeof EX!=='undefined'&&EX[d.ex]){ALK.close();loadItem(EX[d.ex])}};
   this.r('smtog').onclick=()=>ALK.setFine(!ALK.fine)}
@@ -435,14 +437,15 @@ function ensureDom(){if($('#lk'))return;if(!$('#lkCss')){const st=document.creat
 function stopAll(){SES.cards.forEach(c=>c.stop())}
 function stopTimer(){stopAll()}
 ALK.close=function(){stopAll();if(ALK.onClose)ALK.onClose();const d=$('#lk');if(d)d.classList.remove('open')};ALK.ensureDom=ensureDom;ALK.stopAll=stopAll;
-ALK.open=function(id){ensureDom();$('#lk').classList.add('open');id?showCards([id]):showOverview()};
+ALK.open=function(id){ensureDom();$('#lk').classList.add('open');id?(ALK.topics&&ALK.topics.byId[id]&&ALK.showTopic?ALK.showTopic(id):showCards([id])):showOverview()};
 ALK.setFine=function(f){ALK.fine=!!f;SES.cards.forEach(c=>{c.stop();c.ix=0;if(c.el)c.paint(true)});const m=document.getElementById('lkMode');if(m)m.value=f?'fine':'compact'};
 function showOverview(q){$('#lk').classList.remove('lk-cmp');stopAll();SES.cards=[];SES.ids=[];q=(q||'').toLowerCase();
- $('#lkH').innerHTML='<h2>🎓 Algorithmen lernen</h2><span class="lk-chip">'+ALK.defs.length+' Lernkarten</span><button id="lkX" aria-label="Schließen">✕</button>';$('#lkX').onclick=ALK.close;$('#lkNav').hidden=true;
+ $('#lkH').innerHTML='<h2>🎓 Algorithmen lernen</h2><span class="lk-chip">'+ALK.defs.length+' Lernkarten'+(ALK.topics&&ALK.topics.list.length?' · '+ALK.topics.list.length+' Themen':'')+'</span><button id="lkX" aria-label="Schließen">✕</button>';$('#lkX').onclick=ALK.close;$('#lkNav').hidden=true;
  const B=$('#lkB');B.className='lk-body ov';
  B.innerHTML=`<p class="lk-note" style="margin-top:0">Wähle einen Algorithmus. Jede Lernkarte erklärt ihn in einfachen Worten, zeigt eine <b>Animation mit deinen eigenen Zahlen</b>, rechnet ein Beispiel Schritt für Schritt vor und erklärt Komplexität, In-Place-Eigenschaft, Vor- und Nachteile, Schleifeninvariante und den Pseudocode. In der Lernkarte kannst du den Algorithmus per Auswahlfeld wechseln, bis zu drei Algorithmen nebeneinander vergleichen und die Karte als PDF herunterladen.</p><input class="lk-q" id="lkQ" placeholder="Algorithmus suchen …" value="${X(q)}" autocomplete="off"><div id="lkList"></div>`;
- const draw=()=>{const qq=$('#lkQ').value.toLowerCase();$('#lkList').innerHTML=CATS.map(c=>{const it=ALK.defs.filter(d=>d.cat===c.id&&(!qq||(d.title+d.sub+c.name).toLowerCase().includes(qq)));return it.length?`<div class="lk-cat"><h3>${c.ico} ${c.name}</h3><p>${c.desc}</p><div class="lk-ov">${it.map(d=>`<button class="lk-oc" data-id="${d.id}"><b>${d.ico||''} ${X(d.title)}</b><span>${X(d.sub)}</span><em>${X(d.tag||'')}</em></button>`).join('')}</div></div>`:''}).join('')||'<p class="mu">Nichts gefunden.</p>'};
- draw();$('#lkQ').oninput=draw;$('#lkList').onclick=e=>{const b=e.target.closest('[data-id]');if(b)showCards([b.dataset.id])};B.scrollTop=0}
+ const draw=()=>{const qq=$('#lkQ').value.toLowerCase();$('#lkList').innerHTML=CATS.map(c=>{const it=ALK.defs.filter(d=>d.cat===c.id&&(!qq||(d.title+d.sub+c.name).toLowerCase().includes(qq)));return it.length?`<div class="lk-cat"><h3>${c.ico} ${c.name}</h3><p>${c.desc}</p><div class="lk-ov">${it.map(d=>`<button class="lk-oc" data-id="${d.id}"><b>${d.ico||''} ${X(d.title)}</b><span>${X(d.sub)}</span><em>${X(d.tag||'')}</em></button>`).join('')}</div></div>`:''}).join('')+(ALK.topicsOverview?ALK.topicsOverview(qq):'');if(!$('#lkList').innerHTML)$('#lkList').innerHTML='<p class="mu">Nichts gefunden.</p>'};
+ draw();$('#lkQ').oninput=draw;$('#lkList').onclick=e=>{const t=e.target.closest('[data-topic]');if(t&&ALK.showTopic){ALK.showTopic(t.dataset.topic);return}const b=e.target.closest('[data-id]');if(b)showCards([b.dataset.id])};B.scrollTop=0}
+ALK.showOverview=showOverview;
 function algoOptions(sel,withNone,noneLabel){return (withNone?`<option value="">${noneLabel}</option>`:'')+CATS.map(c=>{const it=ALK.defs.filter(d=>d.cat===c.id);return it.length?`<optgroup label="${X(c.ico+' '+c.name)}">${it.map(d=>`<option value="${d.id}"${d.id===sel?' selected':''}>${X((d.ico?d.ico+' ':'')+d.title)}</option>`).join('')}</optgroup>`:''}).join('')}
 /* ids = bis zu drei Karten-IDs; vorhandene Karten (mit Eingaben/Animationsstand) bleiben erhalten */
 function showCards(ids){ids=ids.filter(Boolean).slice(0,3);if(!ids.length)return showOverview();
@@ -474,8 +477,8 @@ function renderHeader(){const ids=SES.ids,c0=ALK.byId[ids[0]],cat=CATS.find(c=>c
  $('#lkSel1').onchange=e=>{const v=e.target.value;showCards(v?[SES.ids[0],v].concat(SES.ids[2]?[SES.ids[2]]:[]):[SES.ids[0]])};
  const s2=$('#lkSel2');if(s2)s2.onchange=e=>{const v=e.target.value;showCards(v?[SES.ids[0],SES.ids[1],v]:[SES.ids[0],SES.ids[1]])};
  $('#lkDl').onclick=()=>doDownload(SES.cards,$('#lkDl'));
- const nav=$('#lkNav');nav.hidden=false;nav.innerHTML=[['S1','1 · Erklärung & Animation'],['S2','2 · Schritt für Schritt'],['S3','3 · Komplexität & In-Place'],['S4','4 · Vor- & Nachteile'],['S5','5 · Schleifeninvariante'],['S6','6 · Pseudocode & Variablen']].map(([i,t])=>`<button data-j="${i}">${t}</button>`).join('');
- nav.onclick=e=>{const b=e.target.closest('[data-j]');if(b)document.querySelectorAll(`#lkB [data-sec="${b.dataset.j}"]`).forEach(t=>{const sc=t.closest('.lk-colb');if(sc)sc.scrollTo({top:t.offsetTop-8})})}}
+ const nav=$('#lkNav');nav.hidden=false;nav.innerHTML=[['S1','1 · Erklärung & Animation'],['S2','2 · Schritt für Schritt'],['S3','3 · Komplexität & In-Place'],['S4','4 · Vor- & Nachteile'],['S5','5 · Schleifeninvariante'],['S6','6 · Pseudocode & Variablen']].concat(ids.some(i=>ALK.tasksFor&&ALK.tasksFor(i).length)?[['S7','7 · Typische Aufgaben']]:[]).map(([i,t])=>`<button data-j="${i}">${t}</button>`).join('');
+ nav.onclick=e=>{const b=e.target.closest('[data-j]');if(b)document.querySelectorAll(`#lkB [data-sec="${b.dataset.j}"]`).forEach(t=>{if(t.tagName==='DETAILS')t.open=true;const sc=t.closest('.lk-colb');if(sc)sc.scrollTo({top:t.offsetTop-8})})}}
 async function doDownload(cards,btn){if(typeof ALK.exportPdf!=='function'){alert('Der PDF-Export ist nicht verfügbar.');return}
  const lab=btn.textContent;btn.disabled=true;btn.textContent='PDF wird erstellt …';cards.forEach(c=>c.stop());
  try{await ALK.exportPdf(cards.map(c=>({d:c.d,R:c.R,texts:c.texts,errs:c.errs})))}catch(e){console.error(e);alert('Das PDF konnte nicht erstellt werden: '+e.message)}

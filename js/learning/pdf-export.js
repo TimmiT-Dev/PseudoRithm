@@ -17,10 +17,12 @@ function h2m(html){let s=String(html==null?'':html);
  s=s.replace(/<table/gi,'\n<table').replace(/<\/(td|th)>\s*(?=<t[hd])/gi,' | ').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|ul|ol|tr|table|h\d)>/gi,'\n').replace(/<li[^>]*>/gi,'• ').replace(/<(b|strong)[^>]*>/gi,'**').replace(/<\/(b|strong)>/gi,'**').replace(/<code[^>]*>/gi,'`').replace(/<\/code>/gi,'`');
  s=s.replace(/<sub[^>]*>/gi,'').replace(/<\/sub>/gi,'').replace(/<[^>]+>/g,'');
  s=s.replace(/&[a-z#0-9]+;/gi,m=>ENT[m]!==undefined?ENT[m]:m);
- s=san(s).replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').replace(/\*\*\s*\*\*/g,'').trim();
+ s=san(s).replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').replace(/\*\*([ \t]*)\*\*/g,'$1').trim();
  return s}
 function blocks(html){return h2m(html).split('\n').map(x=>x.trim()).filter(Boolean)}
 const mk=s=>h2m(s).replace(/\n/g,' ');
+/* Textumwandlung auch für andere Lernkarten-PDFs (Typische Aufgaben, Weitere Themen) */
+ALK.pdfText={h2m,san,blocks,mk};
 /* ---------- Ansicht → JPEG (Styles werden eingebettet, damit das Bild genau wie am Bildschirm aussieht) ---------- */
 function inlineStyles(src,dst){const a=[src,...src.querySelectorAll('*')],b=[dst,...dst.querySelectorAll('*')];
  for(let i=0;i<a.length;i++){const cs=getComputedStyle(a[i]);let t='';for(let k=0;k<cs.length;k++){const n=cs[k];t+=n+':'+cs.getPropertyValue(n)+';'}b[i].setAttribute('style',t);if(b[i].tagName&&b[i].tagName.toLowerCase()==='input')b[i].setAttribute('value',a[i].value)}}

@@ -28,6 +28,8 @@ Lern-IDE für Pseudocode (Vorlesung *Algorithmen und Datenstrukturen*, A205, W.-
 | `js/learning/cards/*` | Karteninhalte je Themengebiet (`ALK.add`), u. a. `greedy.js` (Vorlesung 9A) und `lecture9-graphs.js` (Dijkstra, Prim, Kruskal) |
 | `js/learning/metadata.js` | Zentrale Metadaten (Speicherkomplexität, Vergleich) |
 | `js/learning/pdf-export.js` | Lernkarte → PDF (**liefert nur Daten an den PDF-Motor**, zeichnet nichts selbst) |
+| `js/learning/tasks/*` | „Typische Aufgaben“: `engine.js` (Register `ALK.addTasks`/`tasksFor`, Darstellung, Prüfen), `pdf.js` (Aufgaben-PDF), `pool-*.js` (Aufgaben aus Zetteln/Testaten) |
+| `js/learning/topics/*` | „Weitere Themen“: eigenes Register `ALK.topics` (nicht in `ALK.defs`!), Themenkarten `cards-a.js`/`cards-b.js` |
 | `js/tests/*` | Test-Modus (`window.TM`): Aufgabentypen, Zusammenstellung, Oberfläche, PDF |
 | `js/exams/*` | Klausur-Generator: Pools (`KG.POOL`), `KC.compose`, `KC.buildPdfs`, Oberfläche |
 | `data/` | Beispielprogramme (`CATS`/`EX`), Nachschlage-Karten, Grammatik, Handbuch-Daten |
