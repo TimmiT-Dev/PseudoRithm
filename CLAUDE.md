@@ -2,7 +2,7 @@
 
 ## Was ist PseudoRithm?
 
-Lern-IDE für Pseudocode (Vorlesung *Algorithmen und Datenstrukturen*, A205, W.-G. Bleek). Editor + Interpreter, Animationen, 44 Lernkarten, Test-Modus, Klausur-Generator, PDF-Exporte. **Oberfläche und Texte sind Deutsch** – Kommentare, Meldungen und Antworten an den Nutzer bitte ebenfalls auf Deutsch.
+Lern-IDE für Pseudocode (Vorlesung *Algorithmen und Datenstrukturen*, A205, W.-G. Bleek). Editor + Interpreter, Animationen, 50 Lernkarten, Test-Modus, Klausur-Generator, PDF-Exporte. **Oberfläche und Texte sind Deutsch** – Kommentare, Meldungen und Antworten an den Nutzer bitte ebenfalls auf Deutsch.
 
 ## Technik
 
@@ -25,7 +25,7 @@ Lern-IDE für Pseudocode (Vorlesung *Algorithmen und Datenstrukturen*, A205, W.-
 | `js/ui/*` | Editor, Ausführen (`run`), Code-Ansichten, Beispiele-Menü, Info-Fenster, Datei-Ein/Ausgabe, Theme, Splitter |
 | `js/visualizations/editor-animation.js` | Animation unter dem Editor; nutzt `ALK.renderViews` der Lernkarten, alter Zeichencode (`d…0`) bleibt als Rückfall |
 | `js/learning/core.js` | Lernkarten-Framework: `window.ALK`, `Rec` (Schrittaufzeichnung), Ansichten-Register `RV`, `Card`, Player |
-| `js/learning/cards/*` | Karteninhalte je Themengebiet (`ALK.add`) |
+| `js/learning/cards/*` | Karteninhalte je Themengebiet (`ALK.add`), u. a. `greedy.js` (Vorlesung 9A) und `lecture9-graphs.js` (Dijkstra, Prim, Kruskal) |
 | `js/learning/metadata.js` | Zentrale Metadaten (Speicherkomplexität, Vergleich) |
 | `js/learning/pdf-export.js` | Lernkarte → PDF (**liefert nur Daten an den PDF-Motor**, zeichnet nichts selbst) |
 | `js/tests/*` | Test-Modus (`window.TM`): Aufgabentypen, Zusammenstellung, Oberfläche, PDF |

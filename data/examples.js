@@ -565,7 +565,7 @@ repeat
 until T[j] == NIL or i == m
 return NIL`,{T:'[null,null,null,null,null]'},{w:'Alle Schlüssel liegen direkt in der Tabelle. Ist der berechnete Platz belegt, wird der nächste freie Platz probiert (i = 0, 1, 2 …).',b:'12, 7 und 17 haben alle den Hashwert 2: sie landen auf den Plätzen 2, 3 und 4. DELETED markiert gelöschte Plätze, damit die Suche nicht zu früh abbricht.',u:'Wenn wenig Speicher zur Verfügung steht und die Tabelle nicht zu voll wird.',t:['O(1)','O(1/(1−α))','O(m)'],tn:'α ist der Lastfaktor (Belegung). Ist die Tabelle fast voll, müssen bis zu m Plätze probiert werden.',ty:{T:'Integer[]'},v:{T:'table',k:'key',m:'tableSize'}})
 ]},
-{id:'graph',name:'Graphalgorithmen',icon:'🕸️',desc:'Breitensuche, kürzeste Wege, Transitive Hülle',items:[
+{id:'graph',name:'Graphalgorithmen',icon:'🕸️',desc:'Breitensuche, kürzeste Wege, Transitive Hülle, Spannbäume',items:[
 I('Breitensuche (BFS, angepasst)',J2(`BFS(G, s, n)
 // angepasst: G ist eine Adjazenzliste, G[u] = Array der Nachbarn von u
 // (Mengenschreibweise und Symbole wie ∞, π, ∅ sind so nicht ausführbar)
@@ -623,7 +623,71 @@ for k = 0 to n - 1
         for j = 0 to n - 1
             if t[i][k] == 1 and t[k][j] == 1
                 t[i][j] = 1
-return t`,{adj:'[[0,1,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,0],[0,0,0,0,0]]',n:'5'},{w:'Bestimmt für jedes Knotenpaar (i, j), ob es überhaupt einen Pfad von i nach j gibt. Dasselbe Verfahren wie Floyd-Warshall, nur mit Wahrheitswerten (1/0) statt Gewichten: ODER und UND statt Minimum und Summe.',b:'Kante 0→1, 1→2, 2→3: Danach ist t[0][3] = 1 (Pfad über 1 und 2), aber t[3][0] = 0. Knoten 4 ist von nirgends erreichbar.',u:'Erreichbarkeit in Netzen, Abhängigkeiten, Zugriffsrechte.',t:['Θ(n³)','Θ(n³)','Θ(n³)'],tn:'Drei verschachtelte Schleifen über 0 … n−1.',v:{adj:'adjacency',n:'nodeCount',t:'reachable',k:'viaNode',i:'from',j:'to'}})
+return t`,{adj:'[[0,1,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,0],[0,0,0,0,0]]',n:'5'},{w:'Bestimmt für jedes Knotenpaar (i, j), ob es überhaupt einen Pfad von i nach j gibt. Dasselbe Verfahren wie Floyd-Warshall, nur mit Wahrheitswerten (1/0) statt Gewichten: ODER und UND statt Minimum und Summe.',b:'Kante 0→1, 1→2, 2→3: Danach ist t[0][3] = 1 (Pfad über 1 und 2), aber t[3][0] = 0. Knoten 4 ist von nirgends erreichbar.',u:'Erreichbarkeit in Netzen, Abhängigkeiten, Zugriffsrechte.',t:['Θ(n³)','Θ(n³)','Θ(n³)'],tn:'Drei verschachtelte Schleifen über 0 … n−1.',v:{adj:'adjacency',n:'nodeCount',t:'reachable',k:'viaNode',i:'from',j:'to'}}),
+I('Dijkstra (kürzeste Wege von einem Start)',J2(`DIJKSTRA(W, n, s)
+// angepasst: W ist eine Gewichtsmatrix (0 = keine Kante), Knoten 0 bis 4 = A bis E;
+// statt einer Prioritätswarteschlange wird das Minimum im Feld gesucht
+for v = 0 to n - 1
+    d[v] = ∞
+    pi[v] = NIL
+    fertig[v] = false
+d[s] = 0
+for runde = 1 to n
+    u = -1
+    for v = 0 to n - 1
+        if not fertig[v] and (u == -1 or d[v] < d[u])
+            u = v
+    fertig[u] = true
+    for v = 0 to n - 1
+        if W[u][v] > 0
+            RELAX(u, v, W, d, pi)
+return d`,`RELAX(u, v, W, d, pi)
+if d[v] > d[u] + W[u][v]
+    d[v] = d[u] + W[u][v]
+    pi[v] = u`),{W:'[[0,10,0,5,0],[0,0,1,2,0],[0,0,0,0,4],[0,3,9,0,2],[7,0,6,0,0]]',n:'5',s:'0'},{w:'Findet die kürzesten Wege von einem Startknoten s zu allen anderen Knoten, wenn die Kanten Längen (Gewichte) haben. In jeder Runde wird der noch nicht fertige Knoten mit dem kleinsten Schätzwert d festgelegt; danach werden seine Kanten „entspannt“ (RELAX): Ist der Weg über u kürzer, wird d[v] verbessert.',b:'Graph der Vorlesung 9A (Knoten 0 bis 4 = A bis E): Ergebnis d = ⟨0, 8, 9, 5, 7⟩, also A: 0, B: 8, C: 9, D: 5, E: 7. Die Vorgänger stehen in pi. Die Folie benutzt eine Prioritätswarteschlange (EXTRACT-MIN, DECREASE-KEY); hier wird das Minimum einfacher im Feld gesucht.',u:'Navigationsgeräte, Routenplaner, Netzwerk-Routing – überall, wo Wege Längen oder Kosten haben (keine negativen Gewichte).',t:['O(V²)','O(V²)','O(V²)'],tn:'Diese Fassung sucht das Minimum in jeder der V Runden in einem Feld der Länge V: V · V Schritte. Mit einem Heap (wie auf der Folie) sind es O((V + E) lg V).',v:{W:'weights',n:'nodeCount',s:'start',d:'distance',pi:'predecessor',fertig:'done',u:'node',v:'neighbor',runde:'round'},ty:{d:'double[]',pi:'Integer[]',fertig:'boolean[]'},sz:{d:'n',pi:'n',fertig:'n'}}),
+I('Prim (minimaler Spannbaum)',`MST-PRIM(W, n, r)
+// angepasst: W ist eine symmetrische Gewichtsmatrix (0 = keine Kante), Knoten 0 bis 5 = A bis F;
+// statt einer Prioritätswarteschlange wird das Minimum im Feld gesucht
+for u = 0 to n - 1
+    key[u] = ∞
+    pi[u] = NIL
+    imBaum[u] = false
+key[r] = 0
+for runde = 1 to n
+    u = -1
+    for v = 0 to n - 1
+        if not imBaum[v] and (u == -1 or key[v] < key[u])
+            u = v
+    imBaum[u] = true
+    for v = 0 to n - 1
+        if W[u][v] > 0 and not imBaum[v] and W[u][v] < key[v]
+            pi[v] = u
+            key[v] = W[u][v]
+return pi`,{W:'[[0,4,0,6,0,0],[4,0,5,7,8,0],[0,5,0,0,2,9],[6,7,0,0,3,0],[0,8,2,3,0,1],[0,0,9,0,1,0]]',n:'6',r:'0'},{w:'Baut einen minimalen Spannbaum: Alle Knoten werden mit möglichst geringem Gesamtgewicht verbunden. Der Baum wächst vom Startknoten r aus; in jeder Runde kommt der Knoten mit der leichtesten Kante zum Baum (key) dazu.',b:'Graph der Vorlesung 9B (Knoten 0 bis 5 = A bis F): pi = ⟨NIL, 0, 1, 4, 2, 4⟩, also die Kanten AB (4), BC (5), CE (2), EF (1), DE (3) mit Gesamtgewicht 15. Die Folie benutzt eine Prioritätswarteschlange; hier wird das Minimum einfacher im Feld gesucht.',u:'Günstigste Netze planen: Kabel, Leitungen, Straßen zwischen Orten.',t:['O(V²)','O(V²)','O(V²)'],tn:'V Runden, in jeder wird das Minimum in einem Feld der Länge V gesucht und eine Zeile von W gelesen: V · V. Mit einem Heap (Folie): O((V + E) lg V).',v:{W:'weights',n:'nodeCount',r:'root',key:'key',pi:'parent',imBaum:'inTree',u:'node',v:'neighbor',runde:'round'},ty:{key:'double[]',pi:'Integer[]',imBaum:'boolean[]'},sz:{key:'n',pi:'n',imBaum:'n'}}),
+I('Kruskal (minimaler Spannbaum)',J2(`MST-KRUSKAL(E, m, n)
+// angepasst: E[i] = [u, v, w] ist eine Kante, Knoten 0 bis 5 = A bis F;
+// komp[v] ist die Nummer der Komponente („Insel“) von v
+A = []
+for v = 0 to n - 1
+    komp[v] = v
+SORT-EDGES(E, m)
+for i = 0 to m - 1
+    u = E[i][0]
+    v = E[i][1]
+    if komp[u] != komp[v]
+        A[length(A)] = E[i]
+        UNION(komp, n, komp[u], komp[v])
+return A`,`SORT-EDGES(E, m)
+for j = 1 to m - 1
+    key = E[j]
+    i = j - 1
+    while i >= 0 and E[i][2] > key[2]
+        E[i + 1] = E[i]
+        i = i - 1
+    E[i + 1] = key`,`UNION(komp, n, a, b)
+for x = 0 to n - 1
+    if komp[x] == b
+        komp[x] = a`),{E:'[[0,1,4],[0,3,6],[1,2,5],[1,3,7],[1,4,8],[2,4,2],[2,5,9],[3,4,3],[4,5,1]]',m:'9',n:'6'},{w:'Baut einen minimalen Spannbaum, indem die Kanten der Größe nach (leichteste zuerst) geprüft werden. Eine Kante wird genommen, wenn sie zwei verschiedene Komponenten verbindet – also keinen Kreis schließt.',b:'Graph der Vorlesung 9B (Knoten 0 bis 5 = A bis F): Aufgenommen werden EF (1), CE (2), DE (3), AB (4), BC (5) – Gewicht 15, derselbe Baum wie bei Prim. MAKE-SET, FIND-SET und UNION sind hier mit einem einfachen Feld komp ausgeschrieben (FIND-SET(v) = komp[v]), das Sortieren mit Insertion Sort.',u:'Günstigste Netze planen, besonders bei Graphen mit wenigen Kanten.',t:['O(E lg E)','O(E lg E)','O(E²)'],tn:'Laut Vorlesung O(E lg E), bestimmt durch das Sortieren. Diese einfache Fassung sortiert mit Insertion Sort (bis E²) und vereinigt in O(V) – das ändert das Ergebnis nicht, nur die Geschwindigkeit.',v:{E:'edges',m:'edgeCount',n:'nodeCount',A:'tree',komp:'component',u:'from',v:'to',key:'edge',a:'keep',b:'merge'},nojava:'Die Kanten sind Felder in einem Feld (E[i] = [u, v, w]), die als Ganzes verschoben werden. Dafür gibt es noch keine automatische Java-Übersetzung.'})
 ]},
 {id:'rec',name:'Rekursive Algorithmen',icon:'🔁',desc:'Funktionen, die sich selbst aufrufen',items:[
 I('Fakultät (Rekursion)',`FAK(n)
@@ -754,6 +818,61 @@ else
     PRINT-PARENS(s, i, s[i][j])
     PRINT-PARENS(s, s[i][j] + 1, j)
     print ")"`,{s:'[[0,0,0,2,2,2],[0,0,1,2,2,2],[0,0,0,2,2,2],[0,0,0,0,3,4],[0,0,0,0,0,4],[0,0,0,0,0,0]]',i:'0',j:'5'},{w:'Rekonstruiert aus der Schnitt-Tabelle s die optimale Klammerung: Teilt die Kette bei s[i][j] und gibt die beiden Teile rekursiv in Klammern aus.',b:'Mit der Tabelle s aus MATRIX-CHAIN-ORDER (Kette der Lehrveranstaltung) entsteht die Klammerung ((A0 (A1 A2)) ((A3 A4) A5)); jede Zeile der Ausgabe ist ein Zeichen. Ohne die Tabelle s könnte man die Reihenfolge nicht ablesen.',u:'Nach MATRIX-CHAIN-ORDER, um die Lösung selbst und nicht nur die Kosten zu erhalten.',t:['O(n)','O(n)','O(n)'],tn:'Jede Matrix wird einmal ausgegeben, jede Klammer einmal gesetzt: höchstens 2n − 1 Aufrufe.',v:{s:'splitTable',i:'start',j:'end'}})
+]},
+{id:'greedy',name:'Greedy-Algorithmen',icon:'🥇',desc:'Immer die Wahl nehmen, die gerade am besten aussieht',items:[
+I('Aktivitätsauswahl (GREEDY-ACTIVITY-SELECTOR)',`GREEDY-ACTIVITY-SELECTOR(s, f, n)
+// Voraussetzung: nach Endzeit sortiert, f[0] <= f[1] <= ... <= f[n-1]
+A = [0]
+k = 0
+for m = 1 to n - 1
+    if s[m] >= f[k]
+        A[length(A)] = m
+        k = m
+return A`,{s:'[1,3,0,5,3,5,6,8,8,2,12]',f:'[4,5,6,7,9,9,10,11,12,14,16]',n:'11'},{w:'Wählt möglichst viele Veranstaltungen für einen Raum, die sich nicht überschneiden. Greedy-Wahl: immer die Veranstaltung, die am frühesten endet und zur letzten gewählten passt (Start ≥ Ende der letzten).',b:'Die elf Anfragen der Vorlesung 9A (nach Endzeit sortiert): Gewählt werden a0, a3, a7 und a10 – Ergebnis ⟨0, 3, 7, 10⟩. Mehr als vier gehen nicht.',u:'Raum- und Terminplanung, Belegung von Maschinen oder Bahnsteigen.',t:['Θ(n)','Θ(n)','Θ(n)'],tn:'Eine Schleife über alle n Aktivitäten. Sind sie noch nicht sortiert, kostet das Sortieren zusätzlich O(n lg n).',v:{s:'start',f:'finish',n:'count',A:'chosen',k:'last',m:'next'}}),
+I('Gebrochener Rucksack (Greedy)',`FRACTIONAL-KNAPSACK(g, v, n, W)
+// Voraussetzung: nach Wert je kg sortiert, v[0]/g[0] >= v[1]/g[1] >= ...
+wert = 0
+rest = W
+i = 0
+while i < n and rest > 0
+    if g[i] <= rest
+        wert = wert + v[i]
+        rest = rest - g[i]
+    else
+        wert = wert + v[i] * rest / g[i]
+        rest = 0
+    i = i + 1
+return wert`,{g:'[10,20,30]',v:'[60,100,120]',n:'3',W:'50'},{w:'Gegenstände dürfen geteilt werden (z. B. Gold- oder Mehlsorten). Greedy-Wahl: zuerst den Gegenstand mit dem größten Wert je Kilogramm, so viel wie hineinpasst; vom letzten nur noch ein Teil.',b:'Beispiel der Vorlesung 9A: a (10 kg, 60), b (20 kg, 100), c (30 kg, 120), Kapazität 50 kg. a und b ganz, von c 20 von 30 kg: Wert 60 + 100 + 80 = 240. Die Folie gibt dafür keinen Pseudocode an – diese Fassung ist eigene Formulierung.',u:'Wenn Mengen teilbar sind: Laderaum, Budget auf Projekte verteilen, Zutaten mischen.',t:['O(n)','O(n)','O(n)'],tn:'Eine Schleife über höchstens n Gegenstände. Das vorherige Sortieren nach Wert je kg kostet O(n lg n).',v:{g:'weights',v:'values',n:'itemCount',W:'capacity',wert:'totalValue',rest:'remaining',i:'item'},ty:{wert:'double'}}),
+I('Huffman-Kodierung',J2(`HUFFMAN(c, f, n)
+// angepasst: Q ist ein einfaches Feld, EXTRACT-MIN sucht darin das Minimum
+Q = []
+for i = 0 to n - 1
+    Q[i] = NEW-NODE(c[i], f[i], NIL, NIL)
+for i = 1 to n - 1
+    x = EXTRACT-MIN(Q)
+    y = EXTRACT-MIN(Q)
+    z = NEW-NODE("", x.freq + y.freq, x, y)
+    Q[length(Q)] = z
+root = EXTRACT-MIN(Q)
+PRINT-CODES(root, "")
+return root.freq`,`NEW-NODE(ch, freq, left, right)
+node.ch = ch
+node.freq = freq
+node.left = left
+node.right = right
+return node`,`EXTRACT-MIN(Q)
+m = 0
+for i = 1 to length(Q) - 1
+    if Q[i].freq < Q[m].freq
+        m = i
+x = Q[m]
+removeat(Q, m)
+return x`,`PRINT-CODES(x, code)
+if x.left == NIL
+    print x.ch, "=", code
+else
+    PRINT-CODES(x.left, code + "0")
+    PRINT-CODES(x.right, code + "1")`),{c:'["a","b","c","d","e","f"]',f:'[45,13,12,16,9,5]',n:'6'},{w:'Baut einen Codebaum, mit dem häufige Zeichen kurze und seltene Zeichen lange Bitfolgen bekommen. Greedy-Wahl: immer die zwei seltensten Bäume zu einem neuen Knoten verschmelzen. Links = 0, rechts = 1.',b:'Häufigkeiten der Vorlesung 9A (a: 45, b: 13, c: 12, d: 16, e: 9, f: 5): Codes a = 0, b = 101, c = 100, d = 111, e = 1101, f = 1100. Die Folie benutzt eine Min-Prioritätswarteschlange; hier sucht EXTRACT-MIN das Minimum einfach im Feld Q.',u:'Kompression: steckt in ZIP (Deflate), JPEG und MP3.',t:['O(n²)','O(n²)','O(n²)'],tn:'Diese einfache Fassung sucht das Minimum in einem Feld (O(n)) und macht das 2(n−1)-mal: O(n²). Mit einem Min-Heap (wie auf der Folie) sind es O(n lg n).',v:{c:'chars',f:'freq',n:'count',Q:'queue',x:'first',y:'second',z:'parent'},nojava:'Der Huffman-Baum arbeitet mit dynamischen Knoten-Records. Dafür gibt es noch keine automatische Java-Übersetzung.'})
 ]},
 {id:'other',name:'Weitere Algorithmen',icon:'✨',desc:'Alles, was sonst nirgends passt',items:[
 I('Sieb des Eratosthenes',`ERATOSTHENES(n)

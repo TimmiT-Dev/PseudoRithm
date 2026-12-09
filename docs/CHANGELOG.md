@@ -2,6 +2,10 @@
 
 Dieselben Einträge zeigt PseudoRithm im Info-Fenster unter „🕘 Versionsverlauf“ (Quelle: `index.html`, Abschnitt `vhist`). Neueste Version zuerst.
 
+## Version 27 · Dezember 2026
+
+Sechs neue Lernkarten aus den Vorlesungen 9A und 9B, besonders einfach erklärt (auch für Schülerinnen und Schüler): neuer Bereich „Greedy-Algorithmen“ mit Aktivitätsauswahl (Zeitachse mit gewählten und verworfenen Terminen), Gebrochener Rucksack (Rucksack als Balken, Wert je kg) und Huffman-Kodierung (Wald aus Bäumen, die zwei seltensten werden verschmolzen, Codetabelle mit Bit-Ersparnis); im Bereich „Graphen“ Dijkstra (kürzeste Wege), Prim und Kruskal (minimaler Spannbaum). Die Graphen-Karten benennen die Knoten wie auf den Folien mit A, B, C … und zeichnen die Beispielgraphen der Vorlesung. Jede Karte hat Erklärung mit Beispieltabelle, Schritt-für-Schritt-Animation, Komplexität, Schleifeninvariante und Code. Alle sechs Algorithmen sind außerdem als Beispiele im Editor ladbar (neue Kategorie „Greedy-Algorithmen“, Dijkstra, Prim und Kruskal unter „Graphalgorithmen“). Bestehende Karten und Beispiele sind unverändert. Damit gibt es 50 Algorithmus-Lernkarten.
+
 ## Version 26 · Dezember 2026
 
 Quick Sort neu erklärt: Die Schritte (Abbruchbedingung, Pivotwahl, Aufteilen, Pivot platzieren, Rekursion), „Warum funktioniert das?“ und „Was passiert mit den Elementen?“ sind ausführlicher, mit der Faustregel „die erste große Zahl tauscht mit der nächsten kleinen“ und der Farbkodierung (lila = linker Bereich, orange = rechter Bereich, grün = endgültig platzierter Pivot). Neues Beispiel ⟨16, 38, 25, 5, 14, 37, 23⟩ als Tabelle mit Schritt, Feld danach und Erläuterung, platzierten Pivots in Fettschrift und Ergebnis (4 PARTITION-Aufrufe, 9 QUICKSORT-Aufrufe). Die Legende der Animation zeigt zusätzlich „endgültig platziert“ (grün). Algorithmus und Animation sind unverändert.
