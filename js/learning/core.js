@@ -216,7 +216,7 @@ const CSS=`
 .lk-nav{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--bd);background:var(--p3)}.lk-nav button{font-size:12px;padding:3px 10px}
 .lk-body{overflow:auto;padding:14px 18px 26px;flex:1;scroll-behavior:smooth;line-height:1.6}
 .lk-sec{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:0 0 16px}
-.lk-sec>h3{margin:0 0 10px;font-size:17px;color:var(--ac);display:flex;gap:8px;align-items:center}.lk-sec>h3 .lk-no{background:var(--ac);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.lk-sec>h3{margin:0 0 10px;font-size:17px;color:var(--ac);display:flex;gap:8px;align-items:center}.lk-sec>h3 .lk-no.lk-nom{width:auto;min-width:24px;padding:0 6px;border-radius:12px}.lk-sec>h3 .lk-no{background:var(--ac);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .lk-sec h4{margin:14px 0 4px;font-size:14px;color:var(--lead)}
 .lk-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
 @media(max-width:900px){.lk-two,.lk-pc{grid-template-columns:1fr!important}}
@@ -329,7 +329,7 @@ class Card{
  A(role,legacy){return `data-r="${role}"${this.col===0&&legacy?` id="${legacy}"`:''}`}
  steps(){return this.R?stepsOf(this.R):[]}
  delay(){const sp=this.r('spd'),base=+sp.value,slow=Math.max(...[...sp.options].map(o=>+o.value));const vw=this.r('view');return vw&&vw.querySelector('.lk-arp,.lk-swp,.lk-karl,.lk-tarp')?Math.max(base,slow):base}
- stop(){if(this.timer){clearTimeout(this.timer);this.timer=null}const b=this.el&&this.r('play');if(b)b.textContent='▶'}
+ stop(){if(this.timer){clearTimeout(this.timer);this.timer=null}const b=this.el&&this.r('play');if(b)b.textContent='▶';(this.d.more||[]).forEach(m=>{if(m.stop&&this.el)m.stop(this)})}
  compute(){const o=runSim(this.d,this.texts);this.R=o.R;this.errs=o.errs;this.inputs=o.inputs;return this.R}
  mount(host){this.el=host;const d=this.d,e=d.eli||{};
   const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';const sid=n=>`data-sec="S${n}"${this.col===0?` id="lkS${n}"`:''}`;
@@ -343,6 +343,7 @@ class Card{
   <h4>Was passiert mit den Elementen?</h4><p>${e.elems||''}</p>
   ${e.words?`<details><summary>📖 Fachwörter in einfachen Worten</summary>${li(e.words)}</details>`:''}
  </div><div class="lk-anim" ${this.A('anim','lkAnim')}></div></div></section>
+ ${moreHtml(d,this)}
  <section class="lk-sec" ${sid(2)}><h3><span class="lk-no">2</span>Das Beispiel Schritt für Schritt</h3><div class="lk-stepmode"><p class="lk-note" ${this.A('smnote')}></p><button data-r="smtog" class="lk-smtog"></button></div><p class="lk-note" style="margin-top:0">Die markierte Zeile ist der Schritt, den die Animation gerade zeigt. <b>Klicke auf eine Zeile</b>, um die Animation dorthin springen zu lassen. Gelb = hat sich gerade verändert. Die Tabelle und die Animation benutzen dieselben Schritte.</p><div ${this.A('calc','lkCalc')}></div><div ${this.A('end','lkEnd')}></div></section>
  <section class="lk-sec" ${sid(3)}><h3><span class="lk-no">3</span>Zeit- und Speicherkomplexität</h3>${complexityHtml(d)}</section>
  <section class="lk-sec" ${sid(4)}><h3><span class="lk-no">4</span>Vor- und Nachteile</h3><div class="lk-pn"><div class="pro"><h4>👍 Vorteile</h4>${li(d.pro||[])}</div><div class="con"><h4>👎 Nachteile</h4>${li(d.con||[])}</div></div></section>
@@ -350,6 +351,7 @@ class Card{
  <section class="lk-sec" ${sid(6)}><h3><span class="lk-no">6</span>Pseudocode & Variablen</h3>${codeHtml(d,this)}</section>
  ${ALK.tasksSection?ALK.tasksSection(d.id,{no:7,attrs:sid(7),title:d.title}):''}`;
   if(ALK.bindTasks)ALK.bindTasks(host);
+  (d.more||[]).forEach((m,k)=>{const el=host.querySelector(`[data-r="more${k}"]`);if(el&&m.bind)m.bind(el,this)});
   this.buildAnim();
   const lb=this.r('load');if(lb)lb.onclick=()=>{if(typeof EX!=='undefined'&&EX[d.ex]){ALK.close();loadItem(EX[d.ex])}};
   this.r('smtog').onclick=()=>ALK.setFine(!ALK.fine)}
@@ -399,6 +401,15 @@ class Card{
  syncCalc(full){const ix=this.ix;this.el.querySelectorAll('[data-r="calc"] tr[data-i]').forEach(r=>{const i=+r.dataset.i;r.classList.toggle('cur',i===ix);r.classList.toggle('fut',i>ix)});const c=this.el.querySelector('[data-r="calc"] tr.cur'),w=this.el.querySelector('[data-r="calc"] .lk-tabw');if(c&&w&&!full){const t=c.offsetTop;if(t<w.scrollTop+30||t>w.scrollTop+w.clientHeight-40)w.scrollTop=Math.max(0,t-80)}}
 }
 ALK.Card=Card;
+/**
+ * Zusatzabschnitte einer Karte (d.more), z. B. ein interaktives Labor. Sie stehen direkt nach Abschnitt 1 und heißen
+ * „1a“, „1b“ …, damit die Nummern 2 bis 7 bei allen Karten gleich bleiben (wichtig für den Vergleich nebeneinander).
+ * Aufbau: d.more = [{h:'Überschrift', html:(card)=>'HTML', bind:(el,card)=>void, stop:(card)=>void, pdf:'HTML für das PDF'}]
+ * @param {object} d Kartendefinition
+ * @param {Card} card Karte (Spalte)
+ * @returns {string} HTML der Abschnitte (leer, wenn es keine gibt)
+ */
+function moreHtml(d,card){return (d.more||[]).map((m,k)=>`<section class="lk-sec" data-sec="M${k+1}"${card.col===0?` id="lkM${k+1}"`:''}><h3><span class="lk-no lk-nom">1${'abcdef'[k]}</span>${m.h}</h3><div data-r="more${k}">${m.html?m.html(card):''}</div></section>`).join('')}
 function complexityHtml(d){const t=d.time||{},s=d.space||{};
  const ip=s.ip===true?['ok','✔ Ja – In-Place']:s.ip===false?['er','✘ Nein – Nicht In-Place']:['wa','◐ Bedingt – hängt vom Verfahren ab'];
  const ipHead=s.ip===true?'In-Place':s.ip===false?'Nicht In-Place':'In-Place nur bedingt';
@@ -477,7 +488,8 @@ function renderHeader(){const ids=SES.ids,c0=ALK.byId[ids[0]],cat=CATS.find(c=>c
  $('#lkSel1').onchange=e=>{const v=e.target.value;showCards(v?[SES.ids[0],v].concat(SES.ids[2]?[SES.ids[2]]:[]):[SES.ids[0]])};
  const s2=$('#lkSel2');if(s2)s2.onchange=e=>{const v=e.target.value;showCards(v?[SES.ids[0],SES.ids[1],v]:[SES.ids[0],SES.ids[1]])};
  $('#lkDl').onclick=()=>doDownload(SES.cards,$('#lkDl'));
- const nav=$('#lkNav');nav.hidden=false;nav.innerHTML=[['S1','1 · Erklärung & Animation'],['S2','2 · Schritt für Schritt'],['S3','3 · Komplexität & In-Place'],['S4','4 · Vor- & Nachteile'],['S5','5 · Schleifeninvariante'],['S6','6 · Pseudocode & Variablen']].concat(ids.some(i=>ALK.tasksFor&&ALK.tasksFor(i).length)?[['S7','7 · Typische Aufgaben']]:[]).map(([i,t])=>`<button data-j="${i}">${t}</button>`).join('');
+ const nav=$('#lkNav');nav.hidden=false;const mo=(ALK.byId[ids.find(i=>(ALK.byId[i].more||[]).length)]||{}).more||[];
+ nav.innerHTML=[['S1','1 · Erklärung & Animation']].concat(mo.map((m,k)=>['M'+(k+1),'1'+'abcdef'[k]+' · '+(m.nav||m.h)])).concat([['S2','2 · Schritt für Schritt'],['S3','3 · Komplexität & In-Place'],['S4','4 · Vor- & Nachteile'],['S5','5 · Schleifeninvariante'],['S6','6 · Pseudocode & Variablen']]).concat(ids.some(i=>ALK.tasksFor&&ALK.tasksFor(i).length)?[['S7','7 · Typische Aufgaben']]:[]).map(([i,t])=>`<button data-j="${i}">${t}</button>`).join('');
  nav.onclick=e=>{const b=e.target.closest('[data-j]');if(b)document.querySelectorAll(`#lkB [data-sec="${b.dataset.j}"]`).forEach(t=>{if(t.tagName==='DETAILS')t.open=true;const sc=t.closest('.lk-colb');if(sc)sc.scrollTo({top:t.offsetTop-8})})}}
 async function doDownload(cards,btn){if(typeof ALK.exportPdf!=='function'){alert('Der PDF-Export ist nicht verfügbar.');return}
  const lab=btn.textContent;btn.disabled=true;btn.textContent='PDF wird erstellt …';cards.forEach(c=>c.stop());

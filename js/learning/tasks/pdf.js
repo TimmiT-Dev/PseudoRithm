@@ -18,7 +18,7 @@ function scripts(html){return String(html==null?'':html).replace(/<sup>(.*?)<\/s
  * @param {object} [o] Optionen für Absätze ({sz, col})
  * @returns {object[]} Blöcke für den PDF-Motor
  */
-function htmlItems(html,o){o=o||{};const T=ALK.pdfText,out=[];if(!html)return out;html=scripts(html);
+function htmlItems(html,o){o=o||{};const T=ALK.pdfText,out=[];if(!html)return out;html=scripts(String(html).replace(/<svg[\s\S]*?<\/svg>/gi,'')); /* Baumbilder (SVG) gibt es nur am Bildschirm; der Text beschreibt den Baum ebenfalls */
  const re=/<pre[^>]*>([\s\S]*?)<\/pre>|<table[^>]*>([\s\S]*?)<\/table>/gi;let last=0,m;
  const para=s=>T.blocks(s).forEach(b=>out.push({t:'p',x:b,o:Object.assign({sz:9.5,aft:3},o)}));
  while((m=re.exec(html))){para(html.slice(last,m.index));last=re.lastIndex;

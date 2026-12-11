@@ -520,6 +520,57 @@ for key in [10, 20, 30, 40, 50, 5]
 print "Wurzel-Schlüssel:", root.keys
 for child in root.children
     print "Kind-Schlüssel:", child.keys`,SN.T23),{},{w:'Jeder Knoten hat 1 oder 2 Schlüssel (2 oder 3 Kinder). Es wird im Blatt eingefügt; wird ein Knoten mit 3 Schlüsseln überfüllt, spaltet SPLIT-23 ihn und der mittlere Schlüssel wandert nach oben.',b:'Alle Blätter liegen auf gleicher Höhe. Die Formulierungen der Folie („insert … into x.keys at position i“) sind hier mit insertat(Liste, Position, Wert) umgesetzt.',u:'Als Grundlage für B-Bäume in Datenbanken.',t:['O(log n)','O(log n)','O(log n)'],tn:'Der Baum bleibt vollständig balanciert, die Höhe ist höchstens log₂ n.',nojava:'Der Baum arbeitet mit dynamischen Knoten-Records. Dafür gibt es noch keine automatische Java-Übersetzung.'}),
+I('Binärer Baum (Einfügen, Traversierung, Höhe)',`BAUM-DEMO()
+// angepasst: Knoten sind Records mit key, left und right ("new node" als Funktion NEW-NODE)
+root = NIL
+for key in [8, 3, 10, 1, 6, 14, 4, 7, 13]
+    root = TREE-INSERT(root, key)
+print "Preorder:"
+PREORDER(root)
+print "Inorder:"
+INORDER(root)
+print "Postorder:"
+POSTORDER(root)
+print "Höhe:", HEIGHT(root)
+
+TREE-INSERT(x, key)
+// nur EIN Weg von der Wurzel nach unten: kleiner -> links, sonst rechts
+if x == NIL
+    return NEW-NODE(key)
+if key < x.key
+    x.left = TREE-INSERT(x.left, key)
+else
+    x.right = TREE-INSERT(x.right, key)
+return x
+
+NEW-NODE(key)
+node.key = key
+node.left = NIL
+node.right = NIL
+return node
+
+PREORDER(x)
+if x != NIL
+    print x.key
+    PREORDER(x.left)
+    PREORDER(x.right)
+
+INORDER(x)
+if x != NIL
+    INORDER(x.left)
+    print x.key
+    INORDER(x.right)
+
+POSTORDER(x)
+if x != NIL
+    POSTORDER(x.left)
+    POSTORDER(x.right)
+    print x.key
+
+HEIGHT(x)
+if x == NIL
+    return -1
+return 1 + max(HEIGHT(x.left), HEIGHT(x.right))`,{},{w:'Ein binärer Baum hat Knoten mit höchstens zwei Kindern (links, rechts). TREE-INSERT zeichnet aus Schlüsseln einen Suchbaum: Jeder neue Schlüssel läuft nur EINEN Weg von der Wurzel nach unten (kleiner links, sonst rechts) und wird dort als neues Blatt angehängt. Danach werden die drei Traversierungen ausgegeben und die Höhe rekursiv berechnet.',b:'Preorder = Knoten, links, rechts (8 3 1 6 4 7 10 14 13). Inorder = links, Knoten, rechts – bei einem Suchbaum sortiert (1 3 4 6 7 8 10 13 14). Postorder = links, rechts, Knoten (1 4 7 6 3 13 14 10 8). HEIGHT liefert für den leeren Baum −1, damit ein Blatt die Höhe 0 bekommt: hier 3.',u:'Suchbäume (schnelles Suchen und Einfügen), Ausdrucksbäume (Postorder = umgekehrte polnische Notation), Verzeichnisbäume, Heaps.',t:['O(1)','O(log n)','O(n)'],tn:'Einfügen und Suchen laufen einen Weg von der Wurzel nach unten: O(h). Die Höhe h liegt zwischen ⌊log₂ n⌋ (ausgeglichen) und n − 1 (Kette, z. B. bei sortierter Eingabe). Jede Traversierung und HEIGHT besuchen jeden Knoten genau einmal: Θ(n).',nojava:'Der Baum arbeitet mit dynamischen Knoten-Records. Dafür gibt es noch keine automatische Java-Übersetzung.'}),
 I('Hashing mit Verkettung',`KETTEN-DEMO()
 // Die Tabelle T besteht aus 4 Listen ("Ketten")
 for b = 0 to 3

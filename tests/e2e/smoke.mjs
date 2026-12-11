@@ -9,7 +9,7 @@
  *   npm run test:e2e                 (baut keinen Server um: startet selbst einen auf Port 8099)
  *   BASE_URL=https://name.github.io/PseudoRithm/ npm run test:e2e     (gegen die veröffentlichte Seite)
  *   PW_CHROMIUM=/pfad/zu/chrome npm run test:e2e                         (vorhandenen Browser verwenden)
- *   PW_FULL=1 …                      (zusätzlich: PDF-Export aller 50 Lernkarten in Hell und Dunkel, dauert einige Minuten)
+ *   PW_FULL=1 …                      (zusätzlich: PDF-Export aller 51 Lernkarten in Hell und Dunkel, dauert einige Minuten)
  */
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -57,7 +57,7 @@ await step('Seite lädt unter /PseudoRithm/ ohne Fehler, alle Dateien vorhanden'
   assert(pageErrors.length === 0, 'JS-Fehler: ' + pageErrors.join(' | '));
   assert(failed.length === 0, 'Ladefehler: ' + failed.join(' | '));
   const n = await page.evaluate(() => ({ alk: ALK.defs.length, tm: typeof TM, kg: typeof KG_RUN, ex: Object.keys(EX).length }));
-  assert(n.alk === 50 && n.tm === 'object' && n.kg === 'function' && n.ex >= 50, JSON.stringify(n));
+  assert(n.alk === 51 && n.tm === 'object' && n.kg === 'function' && n.ex >= 50, JSON.stringify(n));
   return `${n.alk} Lernkarten, ${n.ex} Beispiele`;
 });
 
@@ -100,7 +100,7 @@ await step('Animation im Editor: Schritte, Vor/Zurück, Ende', async () => {
 
 await step('Info-Fenster öffnet, Versionsverlauf vorhanden', async () => {
   await page.click('#bInfo'); await page.waitForTimeout(300);
-  assert((await page.innerText('#vhist')).includes("Version 28"));
+  assert((await page.innerText('#vhist')).includes("Version 29"));
 });
 
 await step('Bedienungsanleitung als PDF (Daten werden erst beim Klick nachgeladen)', async () => {
@@ -110,7 +110,7 @@ await step('Bedienungsanleitung als PDF (Daten werden erst beim Klick nachgelade
   await page.click('#dx'); return `${(d.buf.length / 1024) | 0} KB`;
 });
 
-await step('Lernkarten: alle 50 Karten rechnen mit Zufallseingaben, Kompakt-Ansicht stimmt', async () => {
+await step('Lernkarten: alle 51 Karten rechnen mit Zufallseingaben, Kompakt-Ansicht stimmt', async () => {
   const r = await page.evaluate(() => {
     const bad = []; let runs = 0;
     const rnd = (f) => { if (f.t === 'arr') { const k = (f.min || 1) + Math.floor(Math.random() * ((f.max || 10) - (f.min || 1) + 1)); const lo = f.lo === undefined ? 1 : f.lo, hi = Math.min(f.hi === undefined ? 20 : f.hi, lo + 15); return Array.from({ length: k }, () => lo + Math.floor(Math.random() * (hi - lo + 1))); } if (f.t === 'int') return f.lo + Math.floor(Math.random() * (f.hi - f.lo + 1)); return f.def; };
@@ -171,7 +171,7 @@ await step('Weitere Themen: Kategorie in der Übersicht, Themenkarte mit Aufgabe
 });
 
 if (process.env.PW_FULL) for (const theme of ['light', 'dark']) {
-  await step(`Lernkarten-PDF aller 50 Karten (${theme})`, async () => {
+  await step(`Lernkarten-PDF aller 51 Karten (${theme})`, async () => {
     await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
     const r = await page.evaluate(async () => { const out = []; for (const d of ALK.defs) { ALK.showCards([d.id]); const c = ALK.cards()[0]; try { const o = await ALK.exportPdf([{ d: c.d, R: c.R, texts: c.texts, errs: c.errs }]); out.push([d.id, o.pages, o.images, c.R.K.length + 1]); } catch (e) { out.push([d.id, 'ERR ' + e.message]); } } return out; });
     const bad = r.filter((x) => typeof x[1] === 'string' || x[1] > 2 || x[2] !== x[3]); assert(bad.length === 0, JSON.stringify(bad)); return r.length + ' Karten';
