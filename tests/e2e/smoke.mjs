@@ -100,7 +100,7 @@ await step('Animation im Editor: Schritte, Vor/Zurück, Ende', async () => {
 
 await step('Info-Fenster öffnet, Versionsverlauf vorhanden', async () => {
   await page.click('#bInfo'); await page.waitForTimeout(300);
-  assert((await page.innerText('#vhist')).includes("Version 28"));
+  assert((await page.innerText('#vhist')).includes("Version 29"));
 });
 
 await step('Bedienungsanleitung als PDF (Daten werden erst beim Klick nachgeladen)', async () => {
