@@ -46,7 +46,7 @@ Pseudocode (Textfeld)
 - **Aufgaben** werden einmal mit `ALK.addTasks([...])` registriert (`pool-*.js`) und über `for:[Karten-IDs]` beliebig vielen Karten zugeordnet. Format und Teilarten (`mc`, `multi`, `tf`, `match`, `fill`, `grid`, `text`) sind am Kopf von `tasks/engine.js` beschrieben.
 - `ALK.tasksSection(id, opts)` liefert den aufklappbaren Abschnitt (in `Card.mount` als Abschnitt 7), `ALK.bindTasks(root)` hängt Prüfen/Lösung/Zurücksetzen/PDF per Ereignisdelegation an. Eingaben liegen in `localStorage` (`pr-tasks-v1`). `ALK.taskSame` ist die tolerante Antwortprüfung.
 - **PDF**: `tasks/pdf.js` liefert nur Blöcke (Aufgabenblatt, dann Lösungen mit Erklärungen) an `PDF_ENGINE.build`.
-- **Weitere Themen**: eigenes Register `ALK.topics` (nicht `ALK.defs`, dort bleiben genau die 50 Algorithmen). `topics/core.js` zeigt die Kategorie ganz unten in der Übersicht und öffnet Themenkarten (`ALK.showTopic`, `ALK.topicPdf`); die Inhalte stehen in `topics/cards-a.js` und `cards-b.js`.
+- **Weitere Themen**: eigenes Register `ALK.topics` (nicht `ALK.defs`, dort stehen nur die Algorithmus-Karten). `topics/core.js` zeigt die Kategorie ganz unten in der Übersicht und öffnet Themenkarten (`ALK.showTopic`, `ALK.topicPdf`); die Inhalte stehen in `topics/cards-a.js` und `cards-b.js`.
 - `tests/unit/tasks.test.mjs` prüft alle Aufgaben (Zuordnung, Optionen, Musterlösung besteht die eigene Prüfung).
 
 ## Test-Modus und Klausur-Generator

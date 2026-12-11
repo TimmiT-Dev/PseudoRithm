@@ -1,6 +1,6 @@
 {
   "name": "pseudorithm",
-  "version": "29.0.0",
+  "version": "30.0.0",
   "private": true,
   "description": "PseudoRithm – Pseudocode-Lern-IDE für Algorithmen und Datenstrukturen (statische Web-App, läuft ohne Server-Backend)",
   "license": "UNLICENSED",
