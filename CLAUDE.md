@@ -26,6 +26,7 @@ Lern-IDE für Pseudocode (Vorlesung *Algorithmen und Datenstrukturen*, A205, W.-
 | `js/visualizations/editor-animation.js` | Animation unter dem Editor; nutzt `ALK.renderViews` der Lernkarten, alter Zeichencode (`d…0`) bleibt als Rückfall |
 | `js/learning/core.js` | Lernkarten-Framework: `window.ALK`, `Rec` (Schrittaufzeichnung), Ansichten-Register `RV`, `Card`, Player |
 | `js/learning/cards/*` | Karteninhalte je Themengebiet (`ALK.add`), u. a. `greedy.js` (Vorlesung 9A) und `lecture9-graphs.js` (Dijkstra, Prim, Kruskal) |
+| `js/learning/bintree/*` | Lernkarte „Binärer Baum“: `view.js` (Baum-Modell `ALK.BT`, runde Knoten als SVG, Ansicht `btree`, Abspieler), `lab.js` (Baum-Labor). Karten können mit `d.more` Zusatzabschnitte „1a/1b“ bekommen (core.js) |
 | `js/learning/metadata.js` | Zentrale Metadaten (Speicherkomplexität, Vergleich) |
 | `js/learning/pdf-export.js` | Lernkarte → PDF (**liefert nur Daten an den PDF-Motor**, zeichnet nichts selbst) |
 | `js/learning/tasks/*` | „Typische Aufgaben“: `engine.js` (Register `ALK.addTasks`/`tasksFor`, Darstellung, Prüfen), `pdf.js` (Aufgaben-PDF), `pool-*.js` (Aufgaben aus Zetteln/Testaten) |

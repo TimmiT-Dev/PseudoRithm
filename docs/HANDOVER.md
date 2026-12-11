@@ -17,6 +17,7 @@
 - Algorithmen und Zählwerte nie ändern, wenn nur die Darstellung gemeint ist.
 
 ## Offene Punkte / Ideen
+- Version 29: Neue Karte „Binärer Baum“ mit Zusatzabschnitten (d.more → „1a Wissen kompakt“, „1b Baum-Labor“). Das Karten-PDF dieser Karte hat 3 Seiten (sonst höchstens 2), weil Wissen kompakt mitgedruckt wird; das Labor ist nur am Bildschirm. Die Bedienungsanleitung beschreibt die Karte noch nicht.
 - Version 28: Die Bedienungsanleitung (`tools/manual`) beschreibt „Typische Aufgaben“ und „Weitere Themen“ noch nicht; sie braucht Python + Playwright zum Neuerzeugen.
 - Testat-Aufgaben mit unlesbaren Bildern (Testat 5 Frage 5, Testat 6 Frage 12) sind nicht übernommen; einige Testat-Zahlen sind ergänzt und in der Aufgabe gekennzeichnet.
 - Lizenz wählen (`LICENSE`, `package.json`), Urheberrechte der Vorlesungsinhalte prüfen.

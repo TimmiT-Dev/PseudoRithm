@@ -53,6 +53,8 @@ function cardItems(c,T,imgs,tag,k,detail,sf){sf=sf||1;const d=c.d,F=[],R=c.R,e=d
  if((e.steps||[]).length){H3('Die Schritte');e.steps.forEach((x,i)=>LI(mk(x),{n:(i+1)+'.'}))}
  lead('Warum funktioniert das?',e.why);lead('Was passiert mit den Elementen?',e.elems);
  if((e.words||[]).length){H3('Fachwörter in einfachen Worten');e.words.forEach(w=>LI(mk(w)))}
+ /* Zusatzabschnitte (d.more, z. B. Baum-Labor): im PDF nur ihre Textfassung m.pdf, das Interaktive bleibt am Bildschirm */
+ (d.more||[]).forEach((m,j)=>{if(!m.pdf)return;SEC('1'+'abcdef'[j]+'  '+(m.nav||m.h));blocks(m.pdf).forEach(b=>P(b))});
  SEC('2  Darstellung und Beispiel Schritt für Schritt');
  if(!R)P('Für die aktuelle Eingabe gibt es keine Schritte: '+san(c.errs._||'Eingabe ungültig')+'.',{col:T.er});
  else{const N=R.K.length,cnt=s=>'⟦m:'+san(Object.keys(R.lab).map(q=>`${R.lab[q]}: ${s.c[q]||0}`).join(' · '))+'⟧';
