@@ -25,7 +25,7 @@ Lern-IDE für Pseudocode (Vorlesung *Algorithmen und Datenstrukturen*, A205, W.-
 | `js/ui/*` | Editor, Ausführen (`run`), Code-Ansichten, Beispiele-Menü, Info-Fenster, Datei-Ein/Ausgabe, Theme, Splitter |
 | `js/visualizations/editor-animation.js` | Animation unter dem Editor; nutzt `ALK.renderViews` der Lernkarten, alter Zeichencode (`d…0`) bleibt als Rückfall |
 | `js/learning/core.js` | Lernkarten-Framework: `window.ALK`, `Rec` (Schrittaufzeichnung), Ansichten-Register `RV`, `Card`, Player |
-| `js/learning/cards/*` | Karteninhalte je Themengebiet (`ALK.add`), u. a. `greedy.js` (Vorlesung 9A) und `lecture9-graphs.js` (Dijkstra, Prim, Kruskal) |
+| `js/learning/cards/*` | Karteninhalte je Themengebiet (`ALK.add`), u. a. `greedy.js` (Vorlesung 9A), `greedy-parts.js` (Münzwechsel gierig, Huffman kodieren/dekodieren), `lecture9-graphs.js` (Dijkstra, Prim, Kruskal; Hilfen als `ALK.G9`) und `lecture9-parts.js` (INITIALIZE-SINGLE-SOURCE, RELAX, Dijkstra ohne DECREASE-KEY, Min-Prioritätswarteschlange, Union-Find) |
 | `js/learning/bintree/*` | Lernkarte „Binärer Baum“: `view.js` (Baum-Modell `ALK.BT`, runde Knoten als SVG, Ansicht `btree`, Abspieler), `lab.js` (Baum-Labor). Karten können mit `d.more` Zusatzabschnitte „1a/1b“ bekommen (core.js) |
 | `js/learning/metadata.js` | Zentrale Metadaten (Speicherkomplexität, Vergleich) |
 | `js/learning/pdf-export.js` | Lernkarte → PDF (**liefert nur Daten an den PDF-Motor**, zeichnet nichts selbst) |

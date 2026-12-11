@@ -33,6 +33,9 @@ const chkW=(txt,n,dir,st)=>{try{parseW(txt,n,dir);if(st!==undefined)node(String(
 /** Gemeinsame Graph-Ansicht mit Buchstaben und Folienplätzen. @returns {object} Ansicht {k:'graph'} */
 const G=(n,edges,dir,o)=>Object.assign({k:'graph',n,edges,dir,names:NM.slice(0,n).split(''),pos:POS[n]},o);
 const ename=(e,dir)=>nm(e[0])+(dir?'→':'')+nm(e[1]);
+/* Gemeinsame Graph-Hilfen auch für die Teil-Algorithmen (lecture9-parts.js: INITIALIZE-SINGLE-SOURCE, RELAX, Dijkstra ohne DECREASE-KEY),
+   damit Eingabeformat, Fehlermeldungen und Folienplätze überall gleich sind. */
+ALK.G9={INF,fm,NM,nm,node,parseW,chkW,G,POS};
 
 /* ======================================================= Dijkstra */
 const DJ_DEF='A>B:10, A>D:5, B>C:1, B>D:2, C>E:4, D>B:3, D>C:9, D>E:2, E>A:7, E>C:6';

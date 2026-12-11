@@ -74,6 +74,15 @@ M('activity','none','Θ(n)','Θ(n)',false,'Neben den Feldern s und f wird die Au
 M('fracknap','none','Θ(1)','Θ(n)',true,'Beim Einpacken braucht man nur wert, rest und i: Θ(1). Die Felder g und v sind die Eingabe. (Das vorherige Sortieren kann – je nach Verfahren – zusätzlichen Speicher brauchen.)','Nur wenige Einzelvariablen; g und v werden nur gelesen.');
 M('huffman','grp','Θ(n)','Θ(n)',false,'Der Codebaum hat n Blätter und n − 1 innere Knoten, die Warteschlange höchstens n Einträge: Θ(n) (Vorlesung 09A).','Es entstehen n − 1 neue Knoten und eine Warteschlange – zusätzliche Strukturen der Größe n.');
 
+/* --- Bausteine aus Vorlesung 9A/9B (Teile von Dijkstra, Prim, Kruskal, Huffman) --- */
+M('initss','grp','Θ(V)','Θ(V)',false,'Für jeden Knoten werden d und π angelegt: Θ(V).','Nicht in place: Die Felder d und π sind neu und so groß wie die Knotenzahl.');
+M('relax','grp','Θ(1)','Θ(V)',true,'RELAX ändert nur d[v] und π[v] und legt nichts Neues an: Θ(1). Die Felder d und π (Θ(V)) gibt es schon.','In place: Es werden nur zwei vorhandene Einträge überschrieben.');
+M('dijkstralazy','grp','Θ(V + E)','Θ(V + E)',false,'d hat V Einträge, die Warteschlange bis zu E + 1 Einträge (für jede Verbesserung einer): Θ(V + E) – mehr als beim Dijkstra mit DECREASE-KEY (Vorlesung 9A, Folie „Dijkstra in Java“).','Nicht in place: Warteschlange und Feld d sind zusätzliche Strukturen.');
+M('minpq','grp','Θ(1)','Θ(n)',true,'Jede Operation arbeitet direkt im Heap-Feld und braucht nur ein paar Variablen: Θ(1) (Schleifenfassung von MIN-HEAPIFY, Vorlesung 06A). Das Feld mit n Elementen ist die Warteschlange selbst: Θ(n).','In place: Es wird nur im Feld Q getauscht.');
+M('unionfind','grp','Θ(1)','Θ(n)',true,'Das Feld p mit einem Eintrag je Element ist die Datenstruktur: Θ(n). FIND-SET und UNION brauchen nur ein paar Variablen: Θ(1).','Die Operationen arbeiten in place: Sie ändern höchstens einen Eintrag von p.');
+M('coingreedy','grp','Θ(1)','Θ(k)',true,'Nur rest, anzahl und i: Θ(1). Das Feld M mit den k Münzwerten ist die Eingabe.','In place: Es werden nur wenige Einzelvariablen angelegt.');
+M('huffcode','grp','Θ(n)','Θ(n + m)',false,'Der Codebaum hat 2n − 1 Knoten (n Zeichen): Θ(n). Beim Dekodieren selbst braucht man nur den Zeiger x; dazu kommt der Ausgabetext. m = Anzahl der Bits.','Nicht in place: Der Codebaum und der Ausgabetext sind zusätzliche Strukturen.');
+
 ALK.META=META;
 /* Anwenden: space-Angaben der Karten werden zentral überschrieben, damit alle Ansichten (Karte, Vergleich, PDF) dieselben Werte nutzen */
 ALK.applyMeta=function(){ALK.defs.forEach(d=>{const m=META[d.id];if(!m){console.warn('Meta fehlt für',d.id);return}

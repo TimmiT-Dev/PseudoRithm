@@ -614,7 +614,68 @@ repeat
         return j
     i = i + 1
 until T[j] == NIL or i == m
-return NIL`,{T:'[null,null,null,null,null]'},{w:'Alle Schlüssel liegen direkt in der Tabelle. Ist der berechnete Platz belegt, wird der nächste freie Platz probiert (i = 0, 1, 2 …).',b:'12, 7 und 17 haben alle den Hashwert 2: sie landen auf den Plätzen 2, 3 und 4. DELETED markiert gelöschte Plätze, damit die Suche nicht zu früh abbricht.',u:'Wenn wenig Speicher zur Verfügung steht und die Tabelle nicht zu voll wird.',t:['O(1)','O(1/(1−α))','O(m)'],tn:'α ist der Lastfaktor (Belegung). Ist die Tabelle fast voll, müssen bis zu m Plätze probiert werden.',ty:{T:'Integer[]'},v:{T:'table',k:'key',m:'tableSize'}})
+return NIL`,{T:'[null,null,null,null,null]'},{w:'Alle Schlüssel liegen direkt in der Tabelle. Ist der berechnete Platz belegt, wird der nächste freie Platz probiert (i = 0, 1, 2 …).',b:'12, 7 und 17 haben alle den Hashwert 2: sie landen auf den Plätzen 2, 3 und 4. DELETED markiert gelöschte Plätze, damit die Suche nicht zu früh abbricht.',u:'Wenn wenig Speicher zur Verfügung steht und die Tabelle nicht zu voll wird.',t:['O(1)','O(1/(1−α))','O(m)'],tn:'α ist der Lastfaktor (Belegung). Ist die Tabelle fast voll, müssen bis zu m Plätze probiert werden.',ty:{T:'Integer[]'},v:{T:'table',k:'key',m:'tableSize'}}),
+I('Min-Prioritätswarteschlange (INSERT, EXTRACT-MIN, DECREASE-KEY)',J2(`MIN-PQ-DEMO(A, n)
+// Min-Prioritätswarteschlange als Min-Heap: das Kleinste steht immer vorn (Platz 0)
+Q = []
+Q.heap-size = 0
+for i = 0 to n - 1
+    MIN-HEAP-INSERT(Q, A[i])
+print "Heap:", Q
+print "EXTRACT-MIN:", HEAP-EXTRACT-MIN(Q)
+HEAP-DECREASE-KEY(Q, 3, 1)
+print "nach DECREASE-KEY(Q, 3, 1):", Q[0], Q[1], Q[2], Q[3]
+return HEAP-EXTRACT-MIN(Q)`,`MIN-HEAP-INSERT(Q, key)
+Q.heap-size = Q.heap-size + 1
+Q[Q.heap-size - 1] = ∞
+HEAP-DECREASE-KEY(Q, Q.heap-size - 1, key)`,`HEAP-DECREASE-KEY(Q, i, key)
+if key > Q[i]
+    error "Der neue Schlüssel ist größer als der alte"
+Q[i] = key
+while i > 0 and Q[PARENT(i)] > Q[i]
+    exchange Q[i] with Q[PARENT(i)]
+    i = PARENT(i)`,`HEAP-EXTRACT-MIN(Q)
+if Q.heap-size < 1
+    error "Heap ist leer"
+min = Q[0]
+Q[0] = Q[Q.heap-size - 1]
+Q.heap-size = Q.heap-size - 1
+MIN-HEAPIFY(Q, 0)
+return min`,`MIN-HEAPIFY(Q, i)
+l = 2*i + 1
+r = 2*i + 2
+smallest = i
+if l < Q.heap-size and Q[l] < Q[smallest]
+    smallest = l
+if r < Q.heap-size and Q[r] < Q[smallest]
+    smallest = r
+if smallest != i
+    exchange Q[i] with Q[smallest]
+    MIN-HEAPIFY(Q, smallest)`,`PARENT(i)
+return floor((i - 1) / 2)`),{A:'[8,5,9,3,7]',n:'5'},{w:'Eine Min-Prioritätswarteschlange als Min-Heap: Jeder Elternknoten ist kleiner oder gleich seinen Kindern, darum steht das Kleinste immer auf Platz 0. INSERT hängt hinten ∞ an und verkleinert es mit DECREASE-KEY; DECREASE-KEY lässt einen kleiner gewordenen Wert nach oben steigen; EXTRACT-MIN nimmt Platz 0 heraus und lässt das letzte Element mit MIN-HEAPIFY absinken.',b:'8, 5, 9, 3, 7 einfügen ergibt den Heap ⟨3, 5, 9, 8, 7⟩. EXTRACT-MIN liefert 3, danach DECREASE-KEY(Q, 3, 1): Die 8 auf Platz 3 wird zur 1 und steigt nach vorn. Das zweite EXTRACT-MIN liefert 1.',u:'Dijkstra und Prim (Knoten nach Schätzwert), Huffman (Bäume nach Häufigkeit), Terminplaner.',t:['O(1)','O(log n)','O(log n)'],tn:'Jede Operation bewegt ein Element höchstens einmal pro Ebene – ein Heap hat etwa lg n Ebenen.',v:{A:'values',n:'count',Q:'heap',key:'key',i:'index',l:'left',r:'right',smallest:'smallest',min:'minimum'},nojava:'Die Warteschlange benutzt die Feld-Eigenschaft Q.heap-size. Dafür gibt es noch keine automatische Java-Übersetzung.'}),
+I('Union-Find (MAKE-SET, FIND-SET, UNION)',J2(`UNION-FIND-DEMO(n)
+// Knoten 0 bis n - 1 (= A, B, C …); p[v] ist der Elternknoten von v im Mengen-Baum,
+// die Wurzel (p[v] == v) ist der Vertreter der Menge
+p = []
+for v = 0 to n - 1
+    MAKE-SET(p, v)
+UNION(p, 4, 5)
+UNION(p, 2, 4)
+UNION(p, 3, 4)
+UNION(p, 0, 1)
+print "C und F verbunden?", FIND-SET(p, 2) == FIND-SET(p, 5)
+print "A und D verbunden?", FIND-SET(p, 0) == FIND-SET(p, 3)
+UNION(p, 1, 2)
+print "A und D verbunden?", FIND-SET(p, 0) == FIND-SET(p, 3)
+return p`,`MAKE-SET(p, v)
+p[v] = v`,`FIND-SET(p, v)
+while p[v] != v
+    v = p[v]
+return v`,`UNION(p, u, v)
+a = FIND-SET(p, u)
+b = FIND-SET(p, v)
+if a != b
+    p[b] = a`),{n:'6'},{w:'Verwaltet Mengen, die sich nicht überschneiden. Jede Menge ist ein Baum: p[v] ist der Elternknoten von v, die Wurzel (p[v] == v) ist der Vertreter. FIND-SET läuft bis zur Wurzel, UNION hängt eine Wurzel unter die andere.',b:'Die ersten Kanten von Kruskal (Vorlesung 9B, Knoten 0 bis 5 = A bis F): EF, CE, DE, AB verschmelzen die Mengen {C, D, E, F} und {A, B}. Erst nach UNION(B, C) sind A und D verbunden. Ergebnis p = ⟨0, 0, 3, 0, 2, 4⟩.',u:'Kruskal (Kreise erkennen), Zusammenhangskomponenten, Gruppen in sozialen Netzen.',t:['Θ(1)','O(n)','O(n)'],tn:'MAKE-SET ist Θ(1). FIND-SET folgt den Pfeilen bis zur Wurzel – höchstens so viele Schritte, wie der Baum hoch ist (schlimmstenfalls n). Mit Union by Rank und Pfadkompression fast Θ(1).',v:{n:'count',p:'parent',v:'node',u:'other',a:'rootA',b:'rootB'},ty:{p:'int[]'},sz:{p:'n'}})
 ]},
 {id:'graph',name:'Graphalgorithmen',icon:'🕸️',desc:'Breitensuche, kürzeste Wege, Transitive Hülle, Spannbäume',items:[
 I('Breitensuche (BFS, angepasst)',J2(`BFS(G, s, n)
@@ -738,7 +799,59 @@ for j = 1 to m - 1
     E[i + 1] = key`,`UNION(komp, n, a, b)
 for x = 0 to n - 1
     if komp[x] == b
-        komp[x] = a`),{E:'[[0,1,4],[0,3,6],[1,2,5],[1,3,7],[1,4,8],[2,4,2],[2,5,9],[3,4,3],[4,5,1]]',m:'9',n:'6'},{w:'Baut einen minimalen Spannbaum, indem die Kanten der Größe nach (leichteste zuerst) geprüft werden. Eine Kante wird genommen, wenn sie zwei verschiedene Komponenten verbindet – also keinen Kreis schließt.',b:'Graph der Vorlesung 9B (Knoten 0 bis 5 = A bis F): Aufgenommen werden EF (1), CE (2), DE (3), AB (4), BC (5) – Gewicht 15, derselbe Baum wie bei Prim. MAKE-SET, FIND-SET und UNION sind hier mit einem einfachen Feld komp ausgeschrieben (FIND-SET(v) = komp[v]), das Sortieren mit Insertion Sort.',u:'Günstigste Netze planen, besonders bei Graphen mit wenigen Kanten.',t:['O(E lg E)','O(E lg E)','O(E²)'],tn:'Laut Vorlesung O(E lg E), bestimmt durch das Sortieren. Diese einfache Fassung sortiert mit Insertion Sort (bis E²) und vereinigt in O(V) – das ändert das Ergebnis nicht, nur die Geschwindigkeit.',v:{E:'edges',m:'edgeCount',n:'nodeCount',A:'tree',komp:'component',u:'from',v:'to',key:'edge',a:'keep',b:'merge'},nojava:'Die Kanten sind Felder in einem Feld (E[i] = [u, v, w]), die als Ganzes verschoben werden. Dafür gibt es noch keine automatische Java-Übersetzung.'})
+        komp[x] = a`),{E:'[[0,1,4],[0,3,6],[1,2,5],[1,3,7],[1,4,8],[2,4,2],[2,5,9],[3,4,3],[4,5,1]]',m:'9',n:'6'},{w:'Baut einen minimalen Spannbaum, indem die Kanten der Größe nach (leichteste zuerst) geprüft werden. Eine Kante wird genommen, wenn sie zwei verschiedene Komponenten verbindet – also keinen Kreis schließt.',b:'Graph der Vorlesung 9B (Knoten 0 bis 5 = A bis F): Aufgenommen werden EF (1), CE (2), DE (3), AB (4), BC (5) – Gewicht 15, derselbe Baum wie bei Prim. MAKE-SET, FIND-SET und UNION sind hier mit einem einfachen Feld komp ausgeschrieben (FIND-SET(v) = komp[v]), das Sortieren mit Insertion Sort.',u:'Günstigste Netze planen, besonders bei Graphen mit wenigen Kanten.',t:['O(E lg E)','O(E lg E)','O(E²)'],tn:'Laut Vorlesung O(E lg E), bestimmt durch das Sortieren. Diese einfache Fassung sortiert mit Insertion Sort (bis E²) und vereinigt in O(V) – das ändert das Ergebnis nicht, nur die Geschwindigkeit.',v:{E:'edges',m:'edgeCount',n:'nodeCount',A:'tree',komp:'component',u:'from',v:'to',key:'edge',a:'keep',b:'merge'},nojava:'Die Kanten sind Felder in einem Feld (E[i] = [u, v, w]), die als Ganzes verschoben werden. Dafür gibt es noch keine automatische Java-Übersetzung.'}),
+I('INITIALIZE-SINGLE-SOURCE (Dijkstra vorbereiten)',`INITIALIZE-SINGLE-SOURCE(n, s)
+// angepasst: d und pi sind Felder, Knoten 0 bis n - 1 (= A, B, C …)
+for v = 0 to n - 1
+    d[v] = ∞
+    pi[v] = NIL
+d[s] = 0
+print "pi =", pi
+return d`,{n:'5',s:'0'},{w:'Der Startschritt von Dijkstra: Jeder Knoten bekommt den Schätzwert ∞ („noch kein Weg bekannt“) und keinen Vorgänger (NIL). Nur der Startknoten s bekommt d = 0.',b:'Fünf Knoten (0 bis 4 = A bis E), Start A: Ergebnis d = ⟨0, ∞, ∞, ∞, ∞⟩, alle pi = NIL. Danach kann Dijkstra mit RELAX die Schätzwerte verbessern.',u:'Vor jedem Kürzeste-Wege-Verfahren mit einem Startknoten (Dijkstra, Bellman-Ford).',t:['Θ(V)','Θ(V)','Θ(V)'],tn:'Eine Schleife über alle V Knoten, in jedem Durchlauf zwei Zuweisungen.',v:{n:'nodeCount',s:'start',d:'distance',pi:'predecessor',v:'node'},ty:{d:'double[]',pi:'Integer[]'},sz:{d:'n',pi:'n'}}),
+I('RELAX (Kante entspannen)',J2(`RELAX-DEMO()
+// Vorlesung 9A, Knoten 0 bis 4 = A bis E. A ist schon festgelegt (d[B] = 10, d[D] = 5).
+// Jetzt wird D festgelegt, und seine Kanten D→B (3), D→C (9), D→E (2) werden entspannt.
+d = [0, 10, ∞, 5, ∞]
+pi = [NIL, 0, NIL, 0, NIL]
+RELAX(3, 1, 3, d, pi)
+RELAX(3, 2, 9, d, pi)
+RELAX(3, 4, 2, d, pi)
+print "pi =", pi
+return d`,`RELAX(u, v, w, d, pi)
+// w ist das Gewicht der Kante u → v
+if d[v] > d[u] + w
+    d[v] = d[u] + w
+    pi[v] = u`),{},{w:'RELAX prüft für eine Kante u → v mit Gewicht w, ob der Weg über u kürzer ist als der bisher beste Weg zu v. Wenn ja, wird d[v] verbessert und pi[v] = u gemerkt.',b:'Situation aus Vorlesung 9A, nachdem A festgelegt ist (d[B] = 10, d[D] = 5): D wird festgelegt und seine drei Kanten werden entspannt. Ergebnis d = ⟨0, 8, 14, 5, 7⟩ – B wird von 10 auf 8 verbessert, C und E bekommen zum ersten Mal einen Wert.',u:'Baustein von Dijkstra und Bellman-Ford: Jede Kante wird damit „entspannt“.',t:['Θ(1)','Θ(1)','Θ(1)'],tn:'Ein Vergleich und höchstens zwei Zuweisungen.',v:{d:'distance',pi:'predecessor',u:'from',v:'to',w:'weight'},ty:{d:'double[]',pi:'Integer[]'}}),
+I('Dijkstra ohne DECREASE-KEY (wie in Java)',J2(`DIJKSTRA-LAZY(W, n, s)
+// angepasst wie „Dijkstra in Java“ (Vorlesung 9A): Die Warteschlange kennt kein DECREASE-KEY.
+// Statt einen Schlüssel zu verkleinern, kommt ein neuer Eintrag (v, d) in Q;
+// veraltete Einträge werden beim Herausnehmen übersprungen. Knoten 0 bis 4 = A bis E.
+for v = 0 to n - 1
+    d[v] = ∞
+d[s] = 0
+Q = []
+Q[0] = ENTRY(s, 0)
+while length(Q) > 0
+    e = EXTRACT-MIN(Q)
+    u = e.v
+    if e.d > d[u]
+        print "veraltet, überspringen:", u, e.d
+    else
+        for v = 0 to n - 1
+            if W[u][v] > 0 and d[u] + W[u][v] < d[v]
+                d[v] = d[u] + W[u][v]
+                Q[length(Q)] = ENTRY(v, d[v])
+return d`,`ENTRY(v, d)
+e.v = v
+e.d = d
+return e`,`EXTRACT-MIN(Q)
+m = 0
+for i = 1 to length(Q) - 1
+    if Q[i].d < Q[m].d
+        m = i
+x = Q[m]
+removeat(Q, m)
+return x`),{W:'[[0,10,0,5,0],[0,0,1,2,0],[0,0,0,0,4],[0,3,9,0,2],[7,0,6,0,0]]',n:'5',s:'0'},{w:'Dijkstra mit einer Warteschlange, die kein DECREASE-KEY kennt (wie PriorityQueue in Java): Wird ein Schätzwert besser, kommt ein neuer Eintrag (v, d) in die Warteschlange. Veraltete Einträge (e.d > d[u]) werden beim Herausnehmen übersprungen.',b:'Graph der Vorlesung 9A (Knoten 0 bis 4 = A bis E): Ergebnis d = ⟨0, 8, 9, 5, 7⟩ wie beim normalen Dijkstra. Die drei Einträge B:10, C:13 und C:14 sind veraltet und werden übersprungen (Ausgabe „veraltet“). Hier sucht EXTRACT-MIN das Minimum einfach im Feld; in Java übernimmt das der Heap der PriorityQueue.',u:'Wenn die Programmiersprache nur eine einfache Prioritätswarteschlange hat (Java, Python heapq).',t:['O(E²)','O(E²)','O(E²)'],tn:'Bis zu E + 1 Einträge; diese Fassung sucht das Minimum jedes Mal im Feld. Mit einem Heap (PriorityQueue) sind es O((V + E) lg V).',v:{W:'weights',n:'nodeCount',s:'start',d:'distance',Q:'queue',e:'entry',u:'node',v:'neighbor'},nojava:'Dieses Beispiel arbeitet mit Einträgen als Records. Dafür gibt es noch keine automatische Java-Übersetzung – die Folie „Dijkstra in Java“ zeigt den Java-Code.'})
 ]},
 {id:'rec',name:'Rekursive Algorithmen',icon:'🔁',desc:'Funktionen, die sich selbst aufrufen',items:[
 I('Fakultät (Rekursion)',`FAK(n)
@@ -923,7 +1036,58 @@ if x.left == NIL
     print x.ch, "=", code
 else
     PRINT-CODES(x.left, code + "0")
-    PRINT-CODES(x.right, code + "1")`),{c:'["a","b","c","d","e","f"]',f:'[45,13,12,16,9,5]',n:'6'},{w:'Baut einen Codebaum, mit dem häufige Zeichen kurze und seltene Zeichen lange Bitfolgen bekommen. Greedy-Wahl: immer die zwei seltensten Bäume zu einem neuen Knoten verschmelzen. Links = 0, rechts = 1.',b:'Häufigkeiten der Vorlesung 9A (a: 45, b: 13, c: 12, d: 16, e: 9, f: 5): Codes a = 0, b = 101, c = 100, d = 111, e = 1101, f = 1100. Die Folie benutzt eine Min-Prioritätswarteschlange; hier sucht EXTRACT-MIN das Minimum einfach im Feld Q.',u:'Kompression: steckt in ZIP (Deflate), JPEG und MP3.',t:['O(n²)','O(n²)','O(n²)'],tn:'Diese einfache Fassung sucht das Minimum in einem Feld (O(n)) und macht das 2(n−1)-mal: O(n²). Mit einem Min-Heap (wie auf der Folie) sind es O(n lg n).',v:{c:'chars',f:'freq',n:'count',Q:'queue',x:'first',y:'second',z:'parent'},nojava:'Der Huffman-Baum arbeitet mit dynamischen Knoten-Records. Dafür gibt es noch keine automatische Java-Übersetzung.'})
+    PRINT-CODES(x.right, code + "1")`),{c:'["a","b","c","d","e","f"]',f:'[45,13,12,16,9,5]',n:'6'},{w:'Baut einen Codebaum, mit dem häufige Zeichen kurze und seltene Zeichen lange Bitfolgen bekommen. Greedy-Wahl: immer die zwei seltensten Bäume zu einem neuen Knoten verschmelzen. Links = 0, rechts = 1.',b:'Häufigkeiten der Vorlesung 9A (a: 45, b: 13, c: 12, d: 16, e: 9, f: 5): Codes a = 0, b = 101, c = 100, d = 111, e = 1101, f = 1100. Die Folie benutzt eine Min-Prioritätswarteschlange; hier sucht EXTRACT-MIN das Minimum einfach im Feld Q.',u:'Kompression: steckt in ZIP (Deflate), JPEG und MP3.',t:['O(n²)','O(n²)','O(n²)'],tn:'Diese einfache Fassung sucht das Minimum in einem Feld (O(n)) und macht das 2(n−1)-mal: O(n²). Mit einem Min-Heap (wie auf der Folie) sind es O(n lg n).',v:{c:'chars',f:'freq',n:'count',Q:'queue',x:'first',y:'second',z:'parent'},nojava:'Der Huffman-Baum arbeitet mit dynamischen Knoten-Records. Dafür gibt es noch keine automatische Java-Übersetzung.'}),
+I('Münzwechsel gierig (größte Münze zuerst)',`GREEDY-COIN-CHANGE(M, k, b)
+// Voraussetzung: Münzen absteigend sortiert, M[0] > M[1] > ... > M[k-1]
+anzahl = 0
+rest = b
+for i = 0 to k - 1
+    while M[i] <= rest
+        print "nimm", M[i]
+        rest = rest - M[i]
+        anzahl = anzahl + 1
+if rest > 0
+    print "Rest", rest, "lässt sich nicht bezahlen"
+return anzahl`,{M:'[25,10,5,1]',k:'4',b:'63'},{w:'Greedy-Regel für den Münzwechsel: immer die größte Münze nehmen, die noch in den offenen Betrag passt. Mit Münzen wie 1, 5, 10, 25 (oder Euro-Cent) ist das optimal – aber nicht mit jedem Münzsatz.',b:'Vorlesung 9A: 63 mit 25, 10, 5, 1 ergibt 25 + 25 + 10 + 1 + 1 + 1 = 6 Münzen (optimal). Gegenbeispiel: M = [4, 3, 1], b = 6 – Greedy nimmt 4 + 1 + 1 (3 Münzen), optimal wären 3 + 3 (2 Münzen).',u:'Wechselgeld an der Kasse; als Beispiel dafür, dass Greedy nicht immer optimal ist.',t:['Θ(k)','O(k + b)','O(k + b)'],tn:'Die äußere Schleife sieht jede der k Münzsorten einmal an, die innere läuft einmal pro genommener Münze (höchstens b).',v:{M:'coins',k:'coinCount',b:'amount',anzahl:'count',rest:'remaining',i:'coin'}}),
+I('Huffman: Kodieren und Dekodieren',J2(`HUFFMAN-DECODE(bits, n)
+// angepasst: bits ist ein Feld aus 0 und 1; der Codebaum ist der aus Vorlesung 9A
+root = CODEBAUM()
+text = ""
+x = root
+for i = 0 to n - 1
+    if bits[i] == 0
+        x = x.left
+    else
+        x = x.right
+    if x.left == NIL
+        text = text + x.ch
+        x = root
+print "dekodiert:", text
+// Probe: den Text wieder kodieren (jedes Zeichen durch sein Codewort ersetzen)
+code = ""
+for i = 0 to length(text) - 1
+    code = code + CODE-OF(root, text[i], "")
+print "wieder kodiert:", code
+return text`,`CODEBAUM()
+// a:45, b:13, c:12, d:16, e:9, f:5 → a = 0, b = 101, c = 100, d = 111, e = 1101, f = 1100
+k14 = NODE("", NODE("f", NIL, NIL), NODE("e", NIL, NIL))
+k25 = NODE("", NODE("c", NIL, NIL), NODE("b", NIL, NIL))
+k30 = NODE("", k14, NODE("d", NIL, NIL))
+k55 = NODE("", k25, k30)
+return NODE("", NODE("a", NIL, NIL), k55)`,`CODE-OF(x, ch, code)
+// sucht das Blatt mit dem Zeichen ch; der Weg dorthin ist das Codewort
+if x.left == NIL
+    if x.ch == ch
+        return code
+    return NIL
+c = CODE-OF(x.left, ch, code + "0")
+if c != NIL
+    return c
+return CODE-OF(x.right, ch, code + "1")`,`NODE(ch, left, right)
+node.ch = ch
+node.left = left
+node.right = right
+return node`),{bits:'[1,0,1,0,1,1,1]',n:'7'},{w:'Dekodieren mit dem Huffman-Codebaum: an der Wurzel starten, bei 0 nach links, bei 1 nach rechts. Ist ein Blatt erreicht, wird sein Zeichen angehängt und wieder bei der Wurzel begonnen. Zur Probe wird der Text danach wieder kodiert (jedes Zeichen durch sein Codewort ersetzt).',b:'Codebaum der Vorlesung 9A (a = 0, b = 101, c = 100, d = 111, e = 1101, f = 1100): 1010111 ergibt „bad“. Mit bits = [1,1,0,0,0,1,0,0,1,1,0,1], n = 12 ergibt sich „face“.',u:'Entpacken komprimierter Dateien (ZIP, JPEG, MP3).',t:['Θ(n)','Θ(n)','Θ(n)'],tn:'Jedes der n Bits ist genau ein Schritt im Baum. (Die Probe-Kodierung sucht jedes Codewort im Baum – das kommt noch dazu.)',v:{bits:'bits',n:'count',root:'root',x:'node',text:'text',code:'code'},nojava:'Der Codebaum arbeitet mit dynamischen Knoten-Records. Dafür gibt es noch keine automatische Java-Übersetzung.'})
 ]},
 {id:'other',name:'Weitere Algorithmen',icon:'✨',desc:'Alles, was sonst nirgends passt',items:[
 I('Sieb des Eratosthenes',`ERATOSTHENES(n)

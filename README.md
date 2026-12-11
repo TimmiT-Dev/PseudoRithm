@@ -14,7 +14,7 @@ Man schreibt Algorithmen im Vorlesungs-Pseudocode, führt sie aus, sieht sie als
 | **Code-Ansichten** | Lesbares JavaScript und bearbeitbares Java, live mit dem Pseudocode synchronisiert |
 | **Komplexität** | Statische Laufzeit- und Speicherabschätzung mit Begründung |
 | **Animation** | Felder, Stack, Queue, Bäume, Hash-Ketten, Tabellen, Aufrufstapel – im Editor und in den Lernkarten |
-| **Lernkarten** | 50 Algorithmus-Karten (Sortieren, Suchen, Heap, AVL, Graphen, Dynamische Programmierung, Greedy …) plus „Programmieren lernen“; Vergleich bis zu 3 Karten; Export als PDF (hell/dunkel); je Karte „Typische Aufgaben“ aus Übungszetteln und Testaten zum Bearbeiten (mit Lösungen, Erklärungen und PDF) |
+| **Lernkarten** | 58 Algorithmus-Karten (Sortieren, Suchen, Heap, AVL, Graphen, Dynamische Programmierung, Greedy …) plus „Programmieren lernen“; Vergleich bis zu 3 Karten; Export als PDF (hell/dunkel); je Karte „Typische Aufgaben“ aus Übungszetteln und Testaten zum Bearbeiten (mit Lösungen, Erklärungen und PDF) |
 | **Weitere Themen** | 12 einfache Theorie-Karten (O-Notation, Kosten, Messen, Rekursion, Invarianten, Strategien, Listen, Bäume, Graphen …) mit Beispielen und Aufgaben |
 | **Test-Modus** | Prüfungsmodus mit über 70 Aufgabentypen, Auswertung und PDF |
 | **Klausur-Generator** | Probeklausur (100 Punkte) mit Musterlösung als zwei PDF-Dateien |
