@@ -7,6 +7,12 @@ const TH=['Θ(1)','Θ(lg n)','Θ(n)','Θ(n lg n)','Θ(n²)'];
 const SM=['sondierend','verändernd'];
 /** Baumbild für Aufgaben (nur am Bildschirm; ohne Baum-Modul, z. B. in Tests, bleibt es leer). @param {string} d Klammerschreibweise @returns {string} HTML */
 const TR=d=>window.ALK&&ALK.BT?ALK.BT.svg(ALK.BT.parse(d),{aria:'Baum der Aufgabe'}):'';
+/**
+ * Zeichnung eines kleinen ungerichteten Graphen mit den Lernkarten-Ansichten (fehlt im Test ohne Oberfläche; im PDF bleibt der Text).
+ * @param {number} n Knotenzahl @param {number[][]} E Kanten @param {number[][]} [pos] Plätze 0…1 wie in der Vorlage
+ * @returns {string} HTML
+ */
+const GR=(n,E,pos)=>window.ALK&&ALK.views&&ALK.views.graph?ALK.views.graph({k:'graph',n,edges:E,pos}):'';
 const KANTE=['Baumkante','Rückwärtskante','Vorwärtskante','Querkante'];
 
 ALK.addTasks([
@@ -120,25 +126,25 @@ ALK.addTasks([
  parts:[{t:'grid',q:'Bestimmen Sie Ausgangs- und Eingangsgrad jedes Knotens. (2 Pkte.)',head:['','1','2','3','4','5','6'],rows:[['aus',{a:2},{a:1},{a:3},{a:0},{a:2},{a:1}],['ein',{a:1},{a:2},{a:1},{a:3},{a:1},{a:1}]],sol:'Ausgangsgrade: 1: 2, 2: 1, 3: 3, 4: 0, 5: 2, 6: 1. Eingangsgrade: 1: 1, 2: 2, 3: 1, 4: 3, 5: 1, 6: 1. Beide Summen sind |E| = 9.',why:'Ausgangsgrad = Länge der eigenen Liste. Eingangsgrad = wie oft der Knoten in <b>allen</b> Listen vorkommt.'},
  {t:'mc',q:'Wie berechnet man aus den Adjazenzlisten die Ausgangsgrade aller Knoten, und welche Laufzeit hat das, wenn die Länge der Listen <b>nicht</b> gespeichert ist? (2 Pkte.)',o:['Θ(V)','Θ(V + E)','Θ(V · E)','Θ(V²)'],a:1,sol:'Für jeden Knoten u die Länge von Adj[u] bestimmen. Ist die Länge nicht gespeichert, müssen wir die Liste durchlaufen: Θ(V + E). Ist die Länge gespeichert: Θ(V).',why:'Jede Liste wird einmal abgelaufen (zusammen E Einträge), dazu kommt jeder Knoten einmal (V).'},
  {t:'mc',q:'Wie berechnet man die Eingangsgrade aller Knoten, und welche Laufzeit hat das? (2 Pkte.)',o:['Θ(V)','Θ(V + E)','Θ(V²)','Θ(E²)'],a:1,sol:'Einen Zähler in[v] für jeden Knoten auf 0 setzen, dann alle Listen durchlaufen und für jeden Eintrag v den Zähler in[v] erhöhen. Laufzeit Θ(V + E).',why:'Zähler anlegen kostet V, alle Listeneinträge einmal anfassen kostet E.'}]},
-{id:'z3-8',src:ZZ(3)+' · Aufgabe 8',title:'Tiefensuche: Zeiten und Kantenarten',for:['bintree','t-graphs'],
+{id:'z3-8',src:ZZ(3)+' · Aufgabe 8',title:'Tiefensuche: Zeiten und Kantenarten',for:['dfs','bintree','t-graphs'],
  text:'<p>Gerichteter Graph mit den Kanten (0,1), (1,2), (0,3), (4,5), (2,0), (5,4), (3,2), (4,3). Hauptschleife 0, …, 5; Nachbarn aufsteigend.</p>',
  parts:[{t:'grid',q:'Entdeckungszeit d und Abschlusszeit f:',head:['','0','1','2','3','4','5'],rows:[['d',{a:1},{a:2},{a:3},{a:6},{a:9},{a:10}],['f',{a:8},{a:5},{a:4},{a:7},{a:12},{a:11}]],why:'Tiefensuche geht so tief wie möglich: 0 → 1 → 2 (2 hat nur die Kante zurück zu 0), fertig, zurück zu 0, dann 3. Danach ist von 0 aus nichts mehr erreichbar – neuer Start bei 4.'},
  {t:'match',q:'Art der Kante:',s:[['(0, 1)','Baumkante'],['(2, 0)','Rückwärtskante'],['(3, 2)','Querkante'],['(5, 4)','Rückwärtskante'],['(4, 3)','Querkante']],o:KANTE,why:'Rückwärtskante = zu einem Vorfahren, der noch „offen“ (grau) ist. Querkante = zu einem schon fertigen Knoten in einem anderen Ast.'},
  {t:'fill',q:'Wie viele Bäume hat der Tiefensuchwald?',f:[['Bäume:',2]],why:'Von 0 aus ist 4 nicht erreichbar, also beginnt bei 4 ein zweiter Baum.'}]},
-{id:'z3-9',src:ZZ(3)+' · Aufgabe 9',title:'Klammerstruktur der Tiefensuche',for:['t-graphs'],
+{id:'z3-9',src:ZZ(3)+' · Aufgabe 9',title:'Klammerstruktur der Tiefensuche',for:['dfs','t-graphs'],
  text:'<p>Eine Tiefensuche lieferte d/f: u 1/10, v 2/5, w 3/4, x 6/9, y 7/8, z 11/12.</p>',
  parts:[{t:'fill',q:'Tiefensuchwald:',f:[['Anzahl Bäume:',2],['Kinder von u:','v, x']],why:'Ein Intervall innerhalb eines anderen heißt „Nachfahre“: v und x liegen in u, w in v, y in x. z liegt außerhalb → eigener Baum.'},
  {t:'mc',q:'Kann eine Tiefensuche v mit 2/7 und w mit 5/9 liefern?',o:['Ja','Nein – die Intervalle überlappen, ohne ineinander zu liegen.'],a:1,why:'Klammersatz: Zwei Intervalle sind entweder getrennt oder ineinander verschachtelt – wie richtig gesetzte Klammern.'}]},
-{id:'m3-4',src:MT(3)+' · Frage 4',title:'Kantenarten der Tiefensuche',for:['bintree','t-graphs'],
+{id:'m3-4',src:MT(3)+' · Frage 4',title:'Kantenarten der Tiefensuche',for:['dfs','bintree','t-graphs'],
  text:'<p>Gerichteter Graph mit den Knoten 0 bis 5 und den Kanten (0,3), (3,2), (2,3), (3,0), (4,0), (4,3), (5,0), (5,2), (5,3). Start bei 0, Nachbarn aufsteigend, Neustart beim kleinsten weißen Knoten. Zeiten d/f: 0: 1/6, 1: 7/8, 2: 3/4, 3: 2/5, 4: 9/10, 5: 11/12.</p>',
  parts:[{t:'match',s:[['(5, 3)','Querkante'],['(4, 3)','Querkante'],['(5, 0)','Querkante'],['(2, 3)','Rückwärtskante'],['(3, 2)','Baumkante']],o:KANTE,why:'Knoten 4 und 5 werden erst nach dem Baum von 0 entdeckt; ihre Kanten zeigen in einen fertigen Baum → Querkanten. 2 → 3 zeigt zum noch offenen Vorfahren 3 → Rückwärtskante.'}]},
-{id:'m3-5',src:MT(3)+' · Frage 5',title:'Adjazenzliste lesen',for:['t-graphs'],
+{id:'m3-5',src:MT(3)+' · Frage 5',title:'Adjazenzliste lesen',for:['ugraph','t-graphs'],
  text:'<p>Ungerichteter Graph: 0: 1, 3 · 1: 0, 2, 4 · 2: 1, 3 · 3: 0, 2, 4 · 4: 1, 3.</p>',
  parts:[{t:'fill',f:[['Länge der Liste von 3:',3],['Listeneinträge zusammen:',12],['Zahl der Kanten:',6]],why:'2 + 3 + 2 + 3 + 2 = 12 Einträge. Ungerichtet steht jede Kante in zwei Listen: 12 / 2 = 6.'}]},
-{id:'m3-7',src:MT(3)+' · Frage 7',title:'Eigenschaften eines Graphen',for:['t-graphs'],
- text:'<p>Ungerichteter Graph mit den Knoten 0 bis 6 und den Kanten {0,2}, {0,4}, {2,4}, {3,4}, {4,5}, {4,6}.</p>',
+{id:'m3-7',src:MT(3)+' · Frage 7',title:'Eigenschaften eines Graphen',for:['ugraph','t-graphs'],
+ text:'<p>Ungerichteter Graph mit den Knoten 0 bis 6 und den Kanten {0,2}, {0,4}, {2,4}, {3,4}, {4,5}, {4,6}.</p>'+GR(7,[[0,2],[0,4],[2,4],[3,4],[4,5],[4,6]],[[.5,0],[.86,.12],[.86,.5],[.78,1],[.42,1],[0,.5],[.2,.1]]),
  parts:[{t:'multi',q:'Welche Aussagen sind richtig?',o:['Der Graph enthält einen Zyklus.','Die Summe der Grade ist 12.','Die Summe der Grade ist 6.','Der Graph ist zusammenhängend.','Der Graph hat genau 3 Zusammenhangskomponenten.'],a:[0,1],why:'0 – 2 – 4 – 0 ist ein Kreis. Gradsumme = 2 · |E| = 12. Knoten 1 hat keine Kante: Komponenten {0, 2, 3, 4, 5, 6} und {1} – also 2 und nicht zusammenhängend.'}]},
-{id:'e-graphs1',src:EU,title:'Graph lesen',for:['t-graphs'],
+{id:'e-graphs1',src:EU,title:'Graph lesen',for:['ugraph','t-graphs'],
  text:'<p>Ungerichteter Graph mit den Knoten A, B, C, D, E und den Kanten A–B, A–C, B–C, C–D.</p>',
  parts:[{t:'grid',q:'Grad jedes Knotens:',head:['A','B','C','D','E'],rows:[[{a:2},{a:2},{a:3},{a:1},{a:0}]],why:'Grad = Zahl der Kanten am Knoten. E ist isoliert.'},
  {t:'fill',f:[['Zahl der Kanten:',4],['Einsen in der Adjazenzmatrix:',8],['Zusammenhangskomponenten:',2]],why:'Jede Kante steht zweimal in der Matrix. {A, B, C, D} und {E} sind zwei Komponenten.'}]},

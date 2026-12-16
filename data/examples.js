@@ -702,6 +702,66 @@ while Q.kopf != Q.ende
             ENQUEUE(Q, v)
     farbe[u] = "SCHWARZ"
 return d`,SN.ENQ,SN.DEQ),{G:'[[1,2],[0,3],[0,3],[1,2]]',s:'0',n:'4'},{w:'Erkundet einen Graphen Ebene für Ebene: erst alle Nachbarn des Startknotens, dann deren Nachbarn usw. Eine Warteschlange merkt sich die entdeckten, noch nicht bearbeiteten Knoten. d[u] ist die Entfernung von s.',b:'Farben: WEISS = unentdeckt, GRAU = in der Warteschlange, SCHWARZ = fertig. Ergebnis hier: kürzeste Wege (Anzahl Kanten) von Knoten 0 aus.',u:'Kürzeste Wege in ungewichteten Graphen, Netzwerke, Labyrinthe.',t:['O(V + E)','O(V + E)','O(V + E)'],tn:'Jeder Knoten wird genau einmal aus der Warteschlange genommen und seine Nachbarliste einmal gelesen (V Knoten, E Kanten).',v:{G:'graph',s:'start',n:'nodeCount',Q:'queue',x:'value',u:'node',v:'neighbor'},ty:{Q:'Queue',farbe:'String[]',pi:'Integer[]',d:'int[]'},sz:{farbe:'n',d:'n',pi:'n'},cls:QUEUECLS}),
+I('Ungerichteter Graph: Grad, Komponenten, Zyklus',J2(`GRAPH-INFO(G, n)
+// G ist eine Adjazenzliste: G[u] = Array der Nachbarn von u (ungerichtet: jede Kante steht bei beiden Knoten)
+grad = array(n)
+summe = 0
+for u = 0 to n - 1
+    grad[u] = length(G[u])
+    summe = summe + grad[u]
+m = summe / 2
+print "Grade:", grad
+print "Gradsumme =", summe, "= 2 ·", m, "Kanten"
+komp = array(n)
+for u = 0 to n - 1
+    komp[u] = 0
+c = 0
+for u = 0 to n - 1
+    if komp[u] == 0
+        c = c + 1
+        MARKIERE(G, u, c, komp)
+print "Komponente je Knoten:", komp
+print "Zusammenhangskomponenten:", c
+if c == 1
+    print "zusammenhängend: ja"
+else
+    print "zusammenhängend: nein"
+if m > n - c
+    print "Zyklus: ja, denn", m, "Kanten >", n - c, "= n - c"
+else
+    print "Zyklus: nein (Wald mit n - c Kanten)"
+return c`,`MARKIERE(G, u, c, komp)
+komp[u] = c
+for v in G[u]
+    if komp[v] == 0
+        MARKIERE(G, v, c, komp)`),{G:'[[2,4],[],[0,4],[4],[0,2,3,5,6],[4],[4]]',n:'7'},{w:'Liest einen ungerichteten Graphen aus: Grad jedes Knotens, Gradsumme (= 2 · Anzahl der Kanten), Zusammenhangskomponenten (MARKIERE färbt alles, was man von einem Knoten aus erreicht) und ob es einen Zyklus gibt (mehr als n − c Kanten).',b:'Graph aus dem Moodle-Testat Woche 3: Kanten {0,2}, {0,4}, {2,4}, {3,4}, {4,5}, {4,6}. Gradsumme 12 = 2 · 6, zwei Komponenten ({0, 2, 3, 4, 5, 6} und der isolierte Knoten 1), Zyklus 0 – 2 – 4 – 0.',u:'Testat-Fragen zu Grad, Zusammenhang und Zyklen; Vorbereitung für Breiten- und Tiefensuche.',t:['Θ(V + E)','Θ(V + E)','Θ(V + E)'],tn:'Jeder Knoten wird einmal markiert, jede Nachbarliste einmal gelesen (zusammen 2 · E Einträge).',v:{G:'graph',n:'nodeCount',grad:'degree',summe:'degreeSum',m:'edgeCount',komp:'component',c:'componentCount',u:'node',v:'neighbor'},ty:{grad:'int[]',komp:'int[]'},sz:{grad:'n',komp:'n'}}),
+I('Tiefensuche (DFS)',J2(`DFS(G, n)
+// G ist eine Adjazenzliste: G[u] = Array der Nachbarn (gerichtet: Nachfolger) von u
+farbe = array(n)
+pi = array(n)
+d = array(n)
+f = array(n)
+for u = 0 to n - 1
+    farbe[u] = "WEISS"
+    pi[u] = NIL
+zeit = array(1)
+zeit[0] = 0
+for u = 0 to n - 1
+    if farbe[u] == "WEISS"
+        DFS-VISIT(G, u, farbe, pi, d, f, zeit)
+print "d =", d
+print "f =", f
+return f`,`DFS-VISIT(G, u, farbe, pi, d, f, zeit)
+zeit[0] = zeit[0] + 1
+d[u] = zeit[0]
+farbe[u] = "GRAU"
+for v in G[u]
+    if farbe[v] == "WEISS"
+        pi[v] = u
+        DFS-VISIT(G, v, farbe, pi, d, f, zeit)
+farbe[u] = "SCHWARZ"
+zeit[0] = zeit[0] + 1
+f[u] = zeit[0]`),{G:'[[1,3],[2],[0],[2],[3,5],[4]]',n:'6'},{w:'Geht von jedem noch weißen Knoten aus so tief wie möglich (DFS-VISIT ruft sich selbst auf) und kehrt erst um, wenn alle Nachbarn erledigt sind. d[u] ist die Entdeckungszeit (u wird grau), f[u] die Abschlusszeit (u wird schwarz).',b:'Graph aus Übungszettel 3, Aufgabe 8 (gerichtet): d = [1, 2, 3, 6, 9, 10], f = [8, 5, 4, 7, 12, 11]. Das Feld zeit mit einem Platz ersetzt die globale Uhr der Folien.',u:'Zyklen finden (Rückwärtskante), topologisch sortieren, Labyrinthe erkunden.',t:['Θ(V + E)','Θ(V + E)','Θ(V + E)'],tn:'DFS-VISIT wird für jeden Knoten genau einmal aufgerufen; dabei wird jede Nachbarliste einmal gelesen.',v:{G:'graph',n:'nodeCount',farbe:'color',pi:'parent',d:'discovered',f:'finished',zeit:'time',u:'node',v:'neighbor'},ty:{farbe:'String[]',pi:'Integer[]',d:'int[]',f:'int[]',zeit:'int[]'},sz:{farbe:'n',pi:'n',d:'n',f:'n',zeit:'1'}}),
 I('Floyd-Warshall (kürzeste Wege)',`FLOYD-WARSHALL(W, P, n)
 D = W
 for i = 0 to n - 1
@@ -866,6 +926,19 @@ else
         exchange A[k] with A[i]
         PERMUTE(A, k+1, n)
         exchange A[k] with A[i]`,{A:'[1,2,3]',k:'0',n:'3'},{w:'Legt Stelle k fest (jedes Element kommt einmal dorthin) und permutiert den Rest rekursiv. Das zweite exchange stellt das Feld für den nächsten Durchlauf wieder her („Backtracking“).',b:'Für n = 3 entstehen 3! = 6 Ausgaben, für n = 10 schon 3,6 Millionen.',u:'Erschöpfende Suche, wenn alle Anordnungen geprüft werden müssen.',t:['O(n!)','O(n!)','O(n!)'],tn:'Es gibt n! Permutationen, jede wird genau einmal ausgegeben.',v:{A:'array',k:'position',n:'length'}}),
+I('Brute Force: Teilmengen, Reihenfolgen und Zeit',`BRUTE-FORCE(n, k)
+// n = Anzahl der Elemente, k = geprüfte Kandidaten pro Sekunde
+teilmengen = 1
+for i = 1 to n
+    teilmengen = teilmengen * 2
+reihenfolgen = 1
+for i = n downto 1
+    reihenfolgen = reihenfolgen * i
+print "Teilmengen: 2^n =", teilmengen
+print "Zeit:", teilmengen, "/", k, "=", teilmengen / k, "s ≈", round(teilmengen / k), "s"
+print "Reihenfolgen: n! =", reihenfolgen
+print "Zeit:", reihenfolgen, "/", k, "=", reihenfolgen / k, "s ≈", round(reihenfolgen / k), "s"
+return round(reihenfolgen / k)`,{n:'8',k:'10000'},{w:'Zählt, wie viele Kandidaten eine erschöpfende Suche prüfen muss: 2ⁿ Teilmengen (jedes Element drin oder nicht) und n! = n · (n − 1) · … · 1 Reihenfolgen. Zeit = Anzahl ÷ Kandidaten pro Sekunde, danach runden.',b:'Moodle-Testat Woche 3: 8 Elemente, 10 000 Kandidaten pro Sekunde → 256 Teilmengen (≈ 0 s) und 40 320 Reihenfolgen (4,032 s ≈ 4 s).',u:'Abschätzen, ob Ausprobieren noch machbar ist (Rucksack, Rundreise, Zahlenschloss).',t:['Θ(n)','Θ(n)','Θ(n)'],tn:'Zum Zählen reichen zwei Schleifen mit je n Durchläufen. Das echte Durchprobieren wäre Θ(2ⁿ) bzw. Θ(n!).',v:{n:'n',k:'perSecond',teilmengen:'subsets',reihenfolgen:'orders',i:'i'}}),
 I('Stabzerlegung CUT-ROD (naiv)',`CUT-ROD(p, n)
 if n == 0
     return 0

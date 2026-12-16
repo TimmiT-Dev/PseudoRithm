@@ -28,7 +28,7 @@ ALK.addTasks([
  text:'<p>Ungerichteter Graph mit den Knoten 0 bis 6 und den Kanten {0,4}, {0,5}, {1,4}, {1,5}, {1,6}, {2,3}, {3,4}, {3,5}, {3,6}. Die Breitensuche startet bei 0.</p>',
  parts:[{t:'grid',q:'Abstand (Zahl der Kanten des kürzesten Wegs) jedes Knotens:',head:['1','2','3','4','5','6'],rows:[IN([2,3,2,1,1,3])],
   why:'Welle 1: Nachbarn von 0 sind 4 und 5. Welle 2: Von 4 und 5 aus erreicht man 1 und 3. Welle 3: Von 1 und 3 aus kommen 6 und 2 dazu.'}]},
-{id:'m3-3',src:MT(3)+' · Frage 3',title:'Breitensuche oder Tiefensuche?',for:['bfs','t-graphs'],
+{id:'m3-3',src:MT(3)+' · Frage 3',title:'Breitensuche oder Tiefensuche?',for:['bfs','dfs','t-graphs'],
  text:'<p>Welches Verfahren passt am besten zu der Aufgabe?</p>',
  parts:[{t:'match',s:[['Alle Teilbereiche eines Labyrinths erkunden, bis man nicht weiterkommt, dann zurückgehen','Tiefensuche'],['In einem sozialen Netz die Bekannten, die Bekannten der Bekannten usw. nach Entfernung ausgeben','Breitensuche'],['Prüfen, ob ein gerichteter Graph einen Zyklus enthält (Rückwärtskante suchen)','Tiefensuche'],['Eine topologische Sortierung der Kursvoraussetzungen berechnen','Tiefensuche'],['Alle Knoten bestimmen, die höchstens drei Kanten vom Start entfernt sind','Breitensuche']],o:['Breitensuche','Tiefensuche'],
   why:'Merkregel: Breitensuche = „nach Entfernung sortiert“ (Wellen). Tiefensuche = „so weit wie möglich, dann zurück“ – sie liefert Entdeckungs- und Abschlusszeiten, mit denen man Zyklen (Rückwärtskanten) und topologische Sortierungen findet.'}]},
@@ -173,7 +173,7 @@ ALK.addTasks([
 7         exchange A[k] with A[i]   // fehlt in der fehlerhaften Fassung`),
  parts:[{t:'fill',q:'Welche Ausgaben erscheinen in welcher Reihenfolge?',f:[['Ausgaben:','123, 132, 312, 321, 123, 132',{w:'16em'}]],why:'Ohne Zurücktauschen bleibt das Feld nach jedem rekursiven Aufruf verändert, und der nächste Tausch startet von einem anderen Feld aus.'},
  {t:'fill',q:'Welche Permutationen fehlen?',f:[['fehlen:','213, 231']],why:'Es gibt zwar 3! = 6 Ausgaben, aber nur 4 verschiedene: 123 und 132 erscheinen doppelt.'}]},
-{id:'m3-1',src:MT(3)+' · Frage 1',title:'Brute Force: Teilmengen und Permutationen',for:['perm','knapex','t-strat'],
+{id:'m3-1',src:MT(3)+' · Frage 1',title:'Brute Force: Teilmengen und Permutationen',for:['brute','perm','knapex','t-strat'],
  text:'<p>Eine Brute-Force-Suche prüft bei 8 Gegenständen alle Teilmengen und bei 8 Städten alle Reihenfolgen. Sie schafft 10 000 Kandidaten je Sekunde. <i>(Zahlen im Testat-Ausdruck ergänzt.)</i></p>',
  parts:[{t:'fill',q:'Bestimme:',f:[['Teilmengen:',256],['Permutationen:',40320],['Sekunden für alle Permutationen:',4]],why:'2⁸ = 256 Teilmengen; 8! = 40 320 Reihenfolgen; 40 320 / 10 000 ≈ 4 Sekunden. Fakultät wächst viel schneller als 2ⁿ.'}]},
 /* ---------------- Duplikate ---------------- */
